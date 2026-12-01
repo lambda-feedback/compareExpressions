@@ -831,6 +831,28 @@ class TestEvaluationFunction():
         assert "NOTATION_WARNING_FACTORIAL" in result["tags"]
 
     @pytest.mark.parametrize(
+        "response, answer, criteria",
+        [
+            # With strict syntax `^` is XOR, so `x^2` is a boolean expression, which can't be subtracted
+            ("x^2", "x**2", None),
+            ("x^2", "1", "response > answer"),
+            ("x^2", "1", "answer < response"),
+        ],
+    )
+    def test_strict_caret_in_response_is_graded_instead_of_crashing(self, response, answer, criteria):
+        params = {"strict_syntax": True}
+        if criteria is not None:
+            params["criteria"] = criteria
+        result = evaluation_function(response, answer, params, include_test_data=True)
+        assert result["is_correct"] is False
+        assert "NOTATION_WARNING_EXPONENT" in result["tags"]
+
+    def test_strict_caret_in_answer_is_a_task_configuration_error(self):
+        with pytest.raises(TaskConfigurationError) as info:
+            evaluation_function("x(x)", "x^2", {"strict_syntax": True})
+        assert info.value.args[1] == "RESERVED_EXPRESSION_INEQUALITY_answer"
+
+    @pytest.mark.parametrize(
         "response,answer",
         [
             (
