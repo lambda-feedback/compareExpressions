@@ -5,7 +5,7 @@ from collections.abc import Iterable
 from sympy import Basic, Equality, im, I
 from sympy import re as real_part
 from sympy.core.relational import Relational
-from sympy.logic.boolalg import BooleanAtom
+from sympy.logic.boolalg import BooleanAtom, BooleanFunction
 
 from lambdafeedback.criteria import where_substitutions
 from lambdafeedback.expression_parsing import SympyParsingConfig, parse_expression
@@ -89,11 +89,17 @@ def do_comparison(comparison_symbol: str, expression: Basic) -> bool | None:
     return result
 
 
-def is_inequality_or_boolean(expr: object) -> bool:
-    # Inequalities (e.g. 8 < 9) and booleans (e.g. 5 < 1.43 evaluated to False) are not supported
-    # and cannot be subtracted, so they cannot be compared like other expressions.
+def cannot_be_subtracted(expr: object) -> bool:
+    # Relations (e.g. 8 < 9), boolean values (e.g. 5 < 1.43 evaluated to False) and boolean functions
+    # (e.g. `x^2` with strict syntax, where `^` is XOR) raise TypeError when subtracted.
     # NOTE: Not checking for Boolean, since Symbol is a subclass of Boolean.
-    return isinstance(expr, (Relational, BooleanAtom)) and not isinstance(expr, Equality)
+    return isinstance(expr, (Relational, BooleanAtom, BooleanFunction))
+
+
+def is_inequality_or_boolean(expr: object) -> bool:
+    # Inequalities and booleans are not supported, so they cannot be compared like other expressions.
+    # Equalities are handled separately by check_equality.
+    return cannot_be_subtracted(expr) and not isinstance(expr, Equality)
 
 
 def check_equality(
@@ -141,6 +147,9 @@ def check_equality(
 
 def check_order(criterion: ExprNode, parameters: EvaluationParameters) -> bool | None:
     lhs_expr, rhs_expr = create_expressions_for_comparison(criterion, parameters)
+    if cannot_be_subtracted(lhs_expr) or cannot_be_subtracted(rhs_expr):
+        # The order of a relation or a boolean can't be determined
+        return None
     result = do_comparison(criterion.content, lhs_expr - rhs_expr)
     return result
 
