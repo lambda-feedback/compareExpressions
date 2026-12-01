@@ -350,7 +350,7 @@ To work on the app and the packages together, install the packages from a local 
 
 ```bash
 pip install -e ../lambda-feedback-packages/slr_parsing -e ../lambda-feedback-packages/criteria \
-            -e ../lambda-feedback-packages/expression_parsing -e ../lambda-feedback-packages/units
+            -e ../lambda-feedback-packages/expression_parsing -e ../lambda-feedback-packages/physical_quantities
 grep -v lambdafeedback app/requirements.txt | pip install -r /dev/stdin
 ```
 
