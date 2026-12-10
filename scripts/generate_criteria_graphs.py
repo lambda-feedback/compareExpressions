@@ -10,6 +10,7 @@ Run from the repository root with `python -m scripts.generate_criteria_graphs`.
 from __future__ import annotations
 
 import html
+import json
 import subprocess
 import tempfile
 import textwrap
@@ -148,12 +149,21 @@ def graph_to_dot(graph: CriteriaGraph) -> pydot.Dot:
 
 
 def render_mermaid(mermaid: str, target: Path) -> None:
-    """Renders the mermaid source `mermaid` to the SVG file `target`; the source itself is not kept."""
+    """Renders the mermaid source `mermaid` to the SVG file `target`; the source itself is not kept.
+
+    Mermaid draws some shapes with roughjs, which picks a random seed unless `handDrawnSeed` is set, so without it
+    every render of an unchanged graph gives a different SVG.
+    """
     with tempfile.TemporaryDirectory() as directory:
         source = Path(directory) / "graph.mmd"
         source.write_text(mermaid + "\n")
+        config = Path(directory) / "config.json"
+        config.write_text(json.dumps({"handDrawnSeed": 1}))
         subprocess.run(
-            ["npx", "--yes", "@mermaid-js/mermaid-cli@11.4.2", "--quiet", "-i", str(source), "-o", str(target)],
+            [
+                "npx", "--yes", "@mermaid-js/mermaid-cli@11.4.2", "--quiet",
+                "-c", str(config), "-i", str(source), "-o", str(target),
+            ],
             check=True,
         )
 
