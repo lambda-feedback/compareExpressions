@@ -2,8 +2,14 @@ name: Regenerate Documentation Graphs
 
 # Regenerates the criteria and process graph images in app/docs and commits them to the pull request's branch if they
 # changed. Pull requests from forks are skipped, since this workflow can't push to them.
+#
+# Only pull requests into main are regenerated. Each branch of a stack traces different code, so regenerating every
+# level commits graphs that the next merge down the stack makes stale again. A stacked pull request gets its graphs
+# once GitHub retargets it to main, which is an `edited` event.
 on:
   pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
     paths:
       - "app/**"
       - "scripts/generate_criteria_graphs.py"
