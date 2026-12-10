@@ -2391,6 +2391,14 @@ class TestEvaluationFunction():
         assert result["is_correct"] is False
         assert time.monotonic() - start < 10
 
+    @pytest.mark.parametrize("response", [cosine_beside_large_exponential, "cosh(2000*t)-exp(-6250*t)"])
+    def test_trig_beside_large_exponential_is_graded_without_running_out_of_time(self, response):
+        # With the default budgets, so this fails if simplifying runs out of time and falls back
+        start = time.monotonic()
+        result = evaluation_function(response, response, {})
+        assert result["is_correct"] is True
+        assert time.monotonic() - start < 4
+
     def test_evaluation_that_runs_out_of_time(self, monkeypatch):
         monkeypatch.setattr(time_budget, "REQUEST_BUDGET", 1)
         result = evaluation_function("log(0.1)*(10^8/ pi)", "(-1/(100*pi*k))*ln(r)+c", self.large_power_in_log_params)
