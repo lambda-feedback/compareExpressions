@@ -13,7 +13,7 @@ from lambdafeedback.slr_parsing import ExprNode
 
 from app.context.operators import COMPARISON_OPERATORS
 from app.context.symbolic.numerical import compare_numerically, numerically_equal
-from app.context.symbolic.simplification import simplify_keeping_large_exponentials
+from app.context.symbolic.simplification import simplify_keeping_large_coefficients
 from app.evaluation_parameters import EvaluationParameters
 from app.time_budget import comparison_budget
 from app.types import SubstitutionList, Substitutions
@@ -57,8 +57,8 @@ def create_expressions_for_comparison(
     lhs_expr = parse_expression(lhs, parsing_params).subs(local_substitutions).subs(reserved_expressions).subs(local_substitutions)
     rhs_expr = parse_expression(rhs, parsing_params).subs(local_substitutions).subs(reserved_expressions).subs(local_substitutions)
     if parsing_params.params.complex_numbers:
-        simplified_lhs_expr = simplify_keeping_large_exponentials(lhs_expr.cancel())
-        simplified_rhs_expr = simplify_keeping_large_exponentials(rhs_expr.cancel())
+        simplified_lhs_expr = simplify_keeping_large_coefficients(lhs_expr.cancel())
+        simplified_rhs_expr = simplify_keeping_large_coefficients(rhs_expr.cancel())
         if (im(lhs_expr) != 0) or (im(lhs_expr) != 0):
             lhs_expr = real_part(simplified_lhs_expr) + I * im(simplified_lhs_expr)
             rhs_expr = real_part(simplified_rhs_expr) + I * im(simplified_rhs_expr)
@@ -85,7 +85,7 @@ def do_comparison(comparison_symbol: str, expression: Basic) -> bool | None:
     comparison = COMPARISON_OPERATORS[comparison_symbol.strip()]
     result: bool | None
     try:
-        simplified = simplify_keeping_large_exponentials(simplify_keeping_large_exponentials(expression.cancel()))
+        simplified = simplify_keeping_large_coefficients(simplify_keeping_large_coefficients(expression.cancel()))
         result = bool(comparison(simplified, 0))
     except Exception:
         result = None
@@ -132,10 +132,10 @@ def check_equality(
         # simplifications here in order to reduce the likelihood of false negatives.
         # Each side is simplified only once a retry needs it.
         if result is False:
-            simplified_rhs_expr = simplify_keeping_large_exponentials(rhs_expr)
+            simplified_rhs_expr = simplify_keeping_large_coefficients(rhs_expr)
             result = do_comparison(criterion.content, lhs_expr - simplified_rhs_expr)
         if result is False:
-            simplified_lhs_expr = simplify_keeping_large_exponentials(lhs_expr)
+            simplified_lhs_expr = simplify_keeping_large_coefficients(lhs_expr)
             result = do_comparison(criterion.content, simplified_lhs_expr - rhs_expr)
         if result is False:
             result = do_comparison(criterion.content, simplified_lhs_expr - simplified_rhs_expr)
@@ -163,10 +163,10 @@ def check_proportionality(criterion: ExprNode, parameters: EvaluationParameters)
     lhs_expr, rhs_expr = create_expressions_for_comparison(criterion, parameters)
     result = None
     with comparison_budget():
-        if simplify_keeping_large_exponentials(simplify_keeping_large_exponentials(lhs_expr.cancel())) != 0:
-            result = simplify_keeping_large_exponentials((rhs_expr / lhs_expr).cancel())
-        elif simplify_keeping_large_exponentials(simplify_keeping_large_exponentials(rhs_expr.cancel())) != 0:
-            result = simplify_keeping_large_exponentials((lhs_expr / rhs_expr).cancel())
+        if simplify_keeping_large_coefficients(simplify_keeping_large_coefficients(lhs_expr.cancel())) != 0:
+            result = simplify_keeping_large_coefficients((rhs_expr / lhs_expr).cancel())
+        elif simplify_keeping_large_coefficients(simplify_keeping_large_coefficients(rhs_expr.cancel())) != 0:
+            result = simplify_keeping_large_coefficients((lhs_expr / rhs_expr).cancel())
     if result == 0 or result is None:
         result = False
     else:

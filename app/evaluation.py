@@ -24,7 +24,7 @@ from app.context.base import Context
 from app.context.physical_quantity import context as quantity_context
 from app.context.symbolic import context as symbolic_context
 from app.context.symbolic.comparison import is_inequality_or_boolean
-from app.context.symbolic.simplification import simplify_keeping_large_exponentials
+from app.context.symbolic.simplification import simplify_keeping_large_coefficients
 from app.feedback.symbolic import feedback_generators as symbolic_feedback_string_generators, internal_feedback
 from app.feedback.tags import FeedbackTag, FeedbackTagName
 from app.evaluation_parameters import EvaluationParameters
@@ -358,10 +358,10 @@ def _set_preview_fields(
         parsed_response = reserved_expressions["learner"]["response"]
         with comparison_budget() as simplification:
             if isinstance(parsed_response, list) or isinstance(parsed_response, set):
-                evaluation_result.simplified = ", ".join([str(simplify_keeping_large_exponentials(ex)) for ex in parsed_response])
+                evaluation_result.simplified = ", ".join([str(simplify_keeping_large_coefficients(ex)) for ex in parsed_response])
             else:
                 try:
-                    evaluation_result.simplified = str(simplify_keeping_large_exponentials(parsed_response))
+                    evaluation_result.simplified = str(simplify_keeping_large_coefficients(parsed_response))
                 except Exception:
                     evaluation_result.simplified = response
         if simplification.exceeded:
