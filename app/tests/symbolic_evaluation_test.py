@@ -2399,6 +2399,20 @@ class TestEvaluationFunction():
         assert result["is_correct"] is True
         assert time.monotonic() - start < 4
 
+    @pytest.mark.parametrize("response,answer,is_correct", [
+        (shifted_sine_beside_large_exponential, shifted_sine_beside_large_exponential, True),
+        (shifted_sine_beside_large_exponential, cosine_beside_large_exponential, False),
+        ("2.5*sin(2000*pi*t+44.8*pi/180)", "2.5*cos(2000*pi*t)", False),
+        ("sin(20000*pi*t+44.8*pi/180)", "cos(20000*pi*t-45.2*pi/180)", True),
+        ("sin(20000*pi*t+44.8*pi/180)", "cos(20000*pi*t)", False),
+    ])
+    def test_shifted_sine_with_large_frequency_is_graded_without_running_out_of_time(self, response, answer, is_correct):
+        # Simplifying sin(2000*pi*t) applies half-angle formulas until its sums have hundreds of terms
+        start = time.monotonic()
+        result = evaluation_function(response, answer, {})
+        assert result["is_correct"] is is_correct
+        assert time.monotonic() - start < 4
+
     def test_evaluation_that_runs_out_of_time(self, monkeypatch):
         monkeypatch.setattr(time_budget, "REQUEST_BUDGET", 1)
         result = evaluation_function("log(0.1)*(10^8/ pi)", "(-1/(100*pi*k))*ln(r)+c", self.large_power_in_log_params)
