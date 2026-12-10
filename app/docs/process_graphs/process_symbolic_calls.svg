@@ -23,7 +23,7 @@
 </g>
 <g id="clust6" class="cluster">
 <title>cluster_stage_cluster_4</title>
-<polygon fill="white" stroke="#9e9e9e" points="358.42,-842 358.42,-1164 853.42,-1164 853.42,-842 358.42,-842"/>
+<polygon fill="white" stroke="#9e9e9e" points="358.42,-842 358.42,-1164 857.92,-1164 857.92,-842 358.42,-842"/>
 </g>
 <g id="clust7" class="cluster">
 <title>cluster_stage_cluster_5</title>
@@ -591,8 +591,8 @@
 <!-- call_24 -->
 <g id="node35" class="node">
 <title>call_24</title>
-<polygon fill="#ffffff" stroke="#212121" points="845.42,-1156 594.67,-1156 594.67,-1120 845.42,-1120 845.42,-1156"/>
-<text xml:space="preserve" text-anchor="start" x="602.67" y="-1138.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">simplify_keeping_large_coefficients</text>
+<polygon fill="#ffffff" stroke="#212121" points="849.92,-1156 590.17,-1156 590.17,-1120 849.92,-1120 849.92,-1156"/>
+<text xml:space="preserve" text-anchor="start" x="598.17" y="-1138.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">simplify_keeping_large_exponentials</text>
 <text xml:space="preserve" text-anchor="start" x="633.05" y="-1128.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.context.symbolic.simplification</text>
 </g>
 <!-- call_18&#45;&gt;call_24 -->
