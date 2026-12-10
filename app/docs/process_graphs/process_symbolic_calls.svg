@@ -11,11 +11,11 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-1842 872.17,-1842 872.17,4 -4,4"/>
 <g id="clust2" class="cluster">
 <title>cluster_stage_cluster_0</title>
-<polygon fill="white" stroke="#9e9e9e" points="340.8,-1724 340.8,-1830 537.8,-1830 537.8,-1724 340.8,-1724"/>
+<polygon fill="white" stroke="#9e9e9e" points="341.55,-1778 341.55,-1830 537.05,-1830 537.05,-1778 341.55,-1778"/>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_stage_cluster_1</title>
-<polygon fill="white" stroke="#9e9e9e" points="342.67,-1448 342.67,-1716 847.42,-1716 847.42,-1448 342.67,-1448"/>
+<polygon fill="white" stroke="#9e9e9e" points="342.67,-1448 342.67,-1770 847.42,-1770 847.42,-1448 342.67,-1448"/>
 </g>
 <g id="clust5" class="cluster">
 <title>cluster_stage_cluster_3</title>
@@ -44,89 +44,76 @@
 <!-- stage_0 -->
 <g id="node1" class="node">
 <title>stage_0</title>
-<path fill="#e8eaf6" stroke="#2f3c86" d="M247.84,-1251C247.84,-1251 42.84,-1251 42.84,-1251 36.84,-1251 30.84,-1245 30.84,-1239 30.84,-1239 30.84,-1223 30.84,-1223 30.84,-1217 36.84,-1211 42.84,-1211 42.84,-1211 247.84,-1211 247.84,-1211 253.84,-1211 259.84,-1217 259.84,-1223 259.84,-1223 259.84,-1239 259.84,-1239 259.84,-1245 253.84,-1251 247.84,-1251"/>
-<text xml:space="preserve" text-anchor="start" x="126.21" y="-1236.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">setup</text>
-<text xml:space="preserve" text-anchor="start" x="38.84" y="-1226.5" font-family="Helvetica,sans-Serif" font-size="10.00">Copies the tolerance aliases to rtol and atol</text>
-<text xml:space="preserve" text-anchor="start" x="63.21" y="-1216.5" font-family="Helvetica,sans-Serif" font-size="10.00">and creates the EvaluationResult.</text>
+<path fill="#e8eaf6" stroke="#2f3c86" d="M247.84,-1168C247.84,-1168 42.84,-1168 42.84,-1168 36.84,-1168 30.84,-1162 30.84,-1156 30.84,-1156 30.84,-1140 30.84,-1140 30.84,-1134 36.84,-1128 42.84,-1128 42.84,-1128 247.84,-1128 247.84,-1128 253.84,-1128 259.84,-1134 259.84,-1140 259.84,-1140 259.84,-1156 259.84,-1156 259.84,-1162 253.84,-1168 247.84,-1168"/>
+<text xml:space="preserve" text-anchor="start" x="126.21" y="-1153.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">setup</text>
+<text xml:space="preserve" text-anchor="start" x="38.84" y="-1143.5" font-family="Helvetica,sans-Serif" font-size="10.00">Copies the tolerance aliases to rtol and atol</text>
+<text xml:space="preserve" text-anchor="start" x="63.21" y="-1133.5" font-family="Helvetica,sans-Serif" font-size="10.00">and creates the EvaluationResult.</text>
 </g>
 <!-- stage_1 -->
 <g id="node2" class="node">
 <title>stage_1</title>
-<path fill="#e8eaf6" stroke="#2f3c86" d="M245.96,-1193C245.96,-1193 44.71,-1193 44.71,-1193 38.71,-1193 32.71,-1187 32.71,-1181 32.71,-1181 32.71,-1165 32.71,-1165 32.71,-1159 38.71,-1153 44.71,-1153 44.71,-1153 245.96,-1153 245.96,-1153 251.96,-1153 257.96,-1159 257.96,-1165 257.96,-1165 257.96,-1181 257.96,-1181 257.96,-1187 251.96,-1193 245.96,-1193"/>
-<text xml:space="preserve" text-anchor="start" x="81.96" y="-1178.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">determine_context</text>
-<text xml:space="preserve" text-anchor="start" x="40.71" y="-1168.5" font-family="Helvetica,sans-Serif" font-size="10.00">Chooses the symbolic context and adds its</text>
-<text xml:space="preserve" text-anchor="start" x="67.71" y="-1158.5" font-family="Helvetica,sans-Serif" font-size="10.00">default parameters and criteria.</text>
+<path fill="#e8eaf6" stroke="#2f3c86" d="M245.96,-1110C245.96,-1110 44.71,-1110 44.71,-1110 38.71,-1110 32.71,-1104 32.71,-1098 32.71,-1098 32.71,-1082 32.71,-1082 32.71,-1076 38.71,-1070 44.71,-1070 44.71,-1070 245.96,-1070 245.96,-1070 251.96,-1070 257.96,-1076 257.96,-1082 257.96,-1082 257.96,-1098 257.96,-1098 257.96,-1104 251.96,-1110 245.96,-1110"/>
+<text xml:space="preserve" text-anchor="start" x="81.96" y="-1095.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">determine_context</text>
+<text xml:space="preserve" text-anchor="start" x="40.71" y="-1085.5" font-family="Helvetica,sans-Serif" font-size="10.00">Chooses the symbolic context and adds its</text>
+<text xml:space="preserve" text-anchor="start" x="67.71" y="-1075.5" font-family="Helvetica,sans-Serif" font-size="10.00">default parameters and criteria.</text>
 </g>
 <!-- stage_0&#45;&gt;stage_1 -->
 <g id="edge1" class="edge">
 <title>stage_0&#45;&gt;stage_1</title>
-<path fill="none" stroke="black" stroke-width="2" d="M145.34,-1210.73C145.34,-1209.28 145.34,-1207.84 145.34,-1206.39"/>
-<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-1206.42 145.34,-1196.42 141.84,-1206.42 148.84,-1206.42"/>
+<path fill="none" stroke="black" stroke-width="2" d="M145.34,-1127.73C145.34,-1126.28 145.34,-1124.84 145.34,-1123.39"/>
+<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-1123.42 145.34,-1113.42 141.84,-1123.42 148.84,-1123.42"/>
 </g>
 <!-- call_0 -->
 <g id="node11" class="node">
 <title>call_0</title>
-<polygon fill="#ffffff" stroke="#212121" points="529.8,-1768 348.8,-1768 348.8,-1732 529.8,-1732 529.8,-1768"/>
-<text xml:space="preserve" text-anchor="start" x="356.8" y="-1750.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">_apply_tolerance_aliases</text>
-<text xml:space="preserve" text-anchor="start" x="402.92" y="-1740.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.evaluation</text>
-</g>
-<!-- stage_0&#45;&gt;call_0 -->
-<g id="edge10" class="edge">
-<title>stage_0&#45;&gt;call_0</title>
-<path fill="none" stroke="black" d="M147.01,-1251.39C150.64,-1326.17 173.61,-1587.85 318.67,-1720 324.42,-1725.23 330.93,-1729.58 337.89,-1733.2"/>
-<polygon fill="black" stroke="black" points="336.43,-1736.38 346.98,-1737.36 339.35,-1730.01 336.43,-1736.38"/>
-</g>
-<!-- call_1 -->
-<g id="node12" class="node">
-<title>call_1</title>
 <polygon fill="#ffffff" stroke="#212121" points="529.05,-1822 349.55,-1822 349.55,-1786 529.05,-1786 529.05,-1822"/>
 <text xml:space="preserve" text-anchor="start" x="357.55" y="-1804.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">EvaluationResult.__init__</text>
 <text xml:space="preserve" text-anchor="start" x="414.92" y="-1794.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.result</text>
 </g>
-<!-- stage_0&#45;&gt;call_1 -->
-<g id="edge11" class="edge">
-<title>stage_0&#45;&gt;call_1</title>
-<path fill="none" stroke="black" d="M146.05,-1251.3C146.1,-1331.46 157.52,-1628.81 318.67,-1777 324.65,-1782.5 331.51,-1786.96 338.84,-1790.57"/>
-<polygon fill="black" stroke="black" points="337.15,-1793.65 347.72,-1794.38 339.91,-1787.22 337.15,-1793.65"/>
+<!-- stage_0&#45;&gt;call_0 -->
+<g id="edge10" class="edge">
+<title>stage_0&#45;&gt;call_0</title>
+<path fill="none" stroke="black" d="M149.17,-1168.43C163.15,-1266.18 227.68,-1685.07 318.67,-1774 324.62,-1779.81 331.52,-1784.55 338.94,-1788.41"/>
+<polygon fill="black" stroke="black" points="337.41,-1791.56 347.97,-1792.52 340.31,-1785.19 337.41,-1791.56"/>
 </g>
 <!-- stage_2 -->
 <g id="node3" class="node">
 <title>stage_2</title>
-<path fill="none" stroke="#9e9e9e" stroke-dasharray="5,2" d="M206.96,-1135C206.96,-1135 83.71,-1135 83.71,-1135 77.71,-1135 71.71,-1129 71.71,-1123 71.71,-1123 71.71,-1111 71.71,-1111 71.71,-1105 77.71,-1099 83.71,-1099 83.71,-1099 206.96,-1099 206.96,-1099 212.96,-1099 218.96,-1105 218.96,-1111 218.96,-1111 218.96,-1123 218.96,-1123 218.96,-1129 212.96,-1135 206.96,-1135"/>
-<text xml:space="preserve" text-anchor="start" x="106.34" y="-1117.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#9e9e9e">parse_latex</text>
-<text xml:space="preserve" text-anchor="start" x="79.71" y="-1107.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#9e9e9e">Not run: is_latex is not set.</text>
+<path fill="none" stroke="#9e9e9e" stroke-dasharray="5,2" d="M206.96,-1052C206.96,-1052 83.71,-1052 83.71,-1052 77.71,-1052 71.71,-1046 71.71,-1040 71.71,-1040 71.71,-1028 71.71,-1028 71.71,-1022 77.71,-1016 83.71,-1016 83.71,-1016 206.96,-1016 206.96,-1016 212.96,-1016 218.96,-1022 218.96,-1028 218.96,-1028 218.96,-1040 218.96,-1040 218.96,-1046 212.96,-1052 206.96,-1052"/>
+<text xml:space="preserve" text-anchor="start" x="106.34" y="-1034.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#9e9e9e">parse_latex</text>
+<text xml:space="preserve" text-anchor="start" x="79.71" y="-1024.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#9e9e9e">Not run: is_latex is not set.</text>
 </g>
 <!-- stage_1&#45;&gt;stage_2 -->
 <g id="edge2" class="edge">
 <title>stage_1&#45;&gt;stage_2</title>
-<path fill="none" stroke="black" stroke-width="2" d="M145.34,-1152.72C145.34,-1151.27 145.34,-1149.83 145.34,-1148.38"/>
-<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-1148.4 145.34,-1138.4 141.84,-1148.4 148.84,-1148.4"/>
+<path fill="none" stroke="black" stroke-width="2" d="M145.34,-1069.72C145.34,-1068.27 145.34,-1066.83 145.34,-1065.38"/>
+<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-1065.4 145.34,-1055.4 141.84,-1065.4 148.84,-1065.4"/>
 </g>
-<!-- call_2 -->
-<g id="node13" class="node">
-<title>call_2</title>
+<!-- call_1 -->
+<g id="node12" class="node">
+<title>call_1</title>
 <polygon fill="#ffffff" stroke="#212121" points="496.05,-1492 382.55,-1492 382.55,-1456 496.05,-1456 496.05,-1492"/>
 <text xml:space="preserve" text-anchor="start" x="390.55" y="-1474.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">select_context</text>
 <text xml:space="preserve" text-anchor="start" x="402.92" y="-1464.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.evaluation</text>
 </g>
-<!-- stage_1&#45;&gt;call_2 -->
-<g id="edge12" class="edge">
-<title>stage_1&#45;&gt;call_2</title>
-<path fill="none" stroke="black" d="M258.44,-1180.41C270.59,-1185.35 281.76,-1192.31 290.67,-1202 363.99,-1281.67 247.27,-1362.61 318.67,-1444 331.95,-1459.14 351.63,-1467.2 371.2,-1471.35"/>
-<polygon fill="black" stroke="black" points="370.39,-1474.76 380.85,-1473.05 371.61,-1467.87 370.39,-1474.76"/>
+<!-- stage_1&#45;&gt;call_1 -->
+<g id="edge11" class="edge">
+<title>stage_1&#45;&gt;call_1</title>
+<path fill="none" stroke="black" d="M258.36,-1097.02C270.6,-1102.01 281.82,-1109.09 290.67,-1119 338.97,-1173.05 271.67,-1388.81 318.67,-1444 331.73,-1459.33 351.34,-1467.45 370.93,-1471.58"/>
+<polygon fill="black" stroke="black" points="370.14,-1474.99 380.6,-1473.27 371.35,-1468.1 370.14,-1474.99"/>
 </g>
-<!-- call_3 -->
-<g id="node14" class="node">
-<title>call_3</title>
+<!-- call_2 -->
+<g id="node13" class="node">
+<title>call_2</title>
 <polygon fill="#ffffff" stroke="#212121" points="509.17,-1546 369.42,-1546 369.42,-1510 509.17,-1510 509.17,-1546"/>
 <text xml:space="preserve" text-anchor="start" x="377.42" y="-1528.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">_build_parameters</text>
 <text xml:space="preserve" text-anchor="start" x="402.92" y="-1518.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.evaluation</text>
 </g>
-<!-- stage_1&#45;&gt;call_3 -->
-<g id="edge13" class="edge">
-<title>stage_1&#45;&gt;call_3</title>
-<path fill="none" stroke="black" d="M258.29,-1180.08C270.55,-1185.06 281.78,-1192.12 290.67,-1202 335.32,-1251.6 274.61,-1450.88 318.67,-1501 328.97,-1512.71 343.16,-1519.93 358.18,-1524.27"/>
-<polygon fill="black" stroke="black" points="357.2,-1527.63 367.74,-1526.59 358.85,-1520.83 357.2,-1527.63"/>
+<!-- stage_1&#45;&gt;call_2 -->
+<g id="edge12" class="edge">
+<title>stage_1&#45;&gt;call_2</title>
+<path fill="none" stroke="black" d="M258.12,-1096.76C270.49,-1101.78 281.8,-1108.94 290.67,-1119 346.98,-1182.83 263.13,-1436.51 318.67,-1501 328.85,-1512.81 342.99,-1520.08 357.99,-1524.43"/>
+<polygon fill="black" stroke="black" points="357.02,-1527.79 367.56,-1526.75 358.67,-1520.99 357.02,-1527.79"/>
 </g>
 <!-- call_6 -->
 <g id="node17" class="node">
@@ -138,8 +125,8 @@
 <!-- stage_1&#45;&gt;call_6 -->
 <g id="edge16" class="edge">
 <title>stage_1&#45;&gt;call_6</title>
-<path fill="none" stroke="black" d="M258.42,-1179.96C270.66,-1184.96 281.85,-1192.06 290.67,-1202 342.9,-1260.86 267.14,-1495.53 318.67,-1555 324.6,-1561.84 331.87,-1567.16 339.86,-1571.27"/>
-<polygon fill="black" stroke="black" points="338.37,-1574.43 348.93,-1575.24 341.17,-1568.02 338.37,-1574.43"/>
+<path fill="none" stroke="black" d="M258.21,-1096.69C270.56,-1101.72 281.84,-1108.9 290.67,-1119 354.57,-1192.1 255.65,-1481.15 318.67,-1555 324.55,-1561.89 331.78,-1567.23 339.75,-1571.36"/>
+<polygon fill="black" stroke="black" points="338.24,-1574.52 348.8,-1575.34 341.06,-1568.11 338.24,-1574.52"/>
 </g>
 <!-- call_8 -->
 <g id="node19" class="node">
@@ -151,8 +138,8 @@
 <!-- stage_1&#45;&gt;call_8 -->
 <g id="edge18" class="edge">
 <title>stage_1&#45;&gt;call_8</title>
-<path fill="none" stroke="black" d="M258.17,-1179.73C270.53,-1184.75 281.82,-1191.92 290.67,-1202 350.49,-1270.12 259.66,-1540.17 318.67,-1609 330.78,-1623.12 348.56,-1630.75 366.72,-1634.67"/>
-<polygon fill="black" stroke="black" points="366.09,-1638.11 376.54,-1636.4 367.3,-1631.22 366.09,-1638.11"/>
+<path fill="none" stroke="black" d="M258.28,-1096.63C270.62,-1101.67 281.88,-1108.87 290.67,-1119 362.16,-1201.37 248.16,-1525.79 318.67,-1609 330.7,-1623.19 348.45,-1630.84 366.61,-1634.76"/>
+<polygon fill="black" stroke="black" points="365.99,-1638.2 376.44,-1636.48 367.2,-1631.31 365.99,-1638.2"/>
 </g>
 <!-- call_9 -->
 <g id="node20" class="node">
@@ -164,36 +151,36 @@
 <!-- stage_1&#45;&gt;call_9 -->
 <g id="edge19" class="edge">
 <title>stage_1&#45;&gt;call_9</title>
-<path fill="none" stroke="black" d="M258.24,-1179.66C270.59,-1184.69 281.86,-1191.88 290.67,-1202 358.08,-1279.39 252.18,-1584.82 318.67,-1663 333.18,-1680.06 355.95,-1687.66 377.76,-1690.69"/>
-<polygon fill="black" stroke="black" points="377.2,-1694.15 387.52,-1691.73 377.94,-1687.19 377.2,-1694.15"/>
+<path fill="none" stroke="black" d="M258.33,-1096.58C270.66,-1101.63 281.91,-1108.84 290.67,-1119 369.76,-1210.64 240.68,-1570.43 318.67,-1663 333.1,-1680.12 355.86,-1687.74 377.68,-1690.76"/>
+<polygon fill="black" stroke="black" points="377.13,-1694.22 387.44,-1691.79 377.86,-1687.26 377.13,-1694.22"/>
 </g>
 <!-- stage_3 -->
 <g id="node4" class="node">
 <title>stage_3</title>
-<path fill="#e8eaf6" stroke="#2f3c86" d="M245.21,-1081C245.21,-1081 45.46,-1081 45.46,-1081 39.46,-1081 33.46,-1075 33.46,-1069 33.46,-1069 33.46,-1053 33.46,-1053 33.46,-1047 39.46,-1041 45.46,-1041 45.46,-1041 245.21,-1041 245.21,-1041 251.21,-1041 257.21,-1047 257.21,-1053 257.21,-1053 257.21,-1069 257.21,-1069 257.21,-1075 251.21,-1081 245.21,-1081"/>
-<text xml:space="preserve" text-anchor="start" x="49.71" y="-1066.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">parse_reserved_expressions</text>
-<text xml:space="preserve" text-anchor="start" x="41.46" y="-1056.5" font-family="Helvetica,sans-Serif" font-size="10.00">Preprocesses and parses the response and</text>
-<text xml:space="preserve" text-anchor="start" x="126.59" y="-1046.5" font-family="Helvetica,sans-Serif" font-size="10.00">answer.</text>
+<path fill="#e8eaf6" stroke="#2f3c86" d="M245.21,-998C245.21,-998 45.46,-998 45.46,-998 39.46,-998 33.46,-992 33.46,-986 33.46,-986 33.46,-970 33.46,-970 33.46,-964 39.46,-958 45.46,-958 45.46,-958 245.21,-958 245.21,-958 251.21,-958 257.21,-964 257.21,-970 257.21,-970 257.21,-986 257.21,-986 257.21,-992 251.21,-998 245.21,-998"/>
+<text xml:space="preserve" text-anchor="start" x="49.71" y="-983.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">parse_reserved_expressions</text>
+<text xml:space="preserve" text-anchor="start" x="41.46" y="-973.5" font-family="Helvetica,sans-Serif" font-size="10.00">Preprocesses and parses the response and</text>
+<text xml:space="preserve" text-anchor="start" x="126.59" y="-963.5" font-family="Helvetica,sans-Serif" font-size="10.00">answer.</text>
 </g>
 <!-- stage_2&#45;&gt;stage_3 -->
 <g id="edge3" class="edge">
 <title>stage_2&#45;&gt;stage_3</title>
-<path fill="none" stroke="black" stroke-width="2" d="M145.34,-1098.5C145.34,-1096.96 145.34,-1095.42 145.34,-1093.89"/>
-<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-1094.15 145.34,-1084.15 141.84,-1094.15 148.84,-1094.15"/>
+<path fill="none" stroke="black" stroke-width="2" d="M145.34,-1015.5C145.34,-1013.96 145.34,-1012.42 145.34,-1010.89"/>
+<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-1011.15 145.34,-1001.15 141.84,-1011.15 148.84,-1011.15"/>
 </g>
 <!-- stage_4 -->
 <g id="node5" class="node">
 <title>stage_4</title>
-<path fill="#e8eaf6" stroke="#2f3c86" d="M244.46,-1023C244.46,-1023 46.21,-1023 46.21,-1023 40.21,-1023 34.21,-1017 34.21,-1011 34.21,-1011 34.21,-995 34.21,-995 34.21,-989 40.21,-983 46.21,-983 46.21,-983 244.46,-983 244.46,-983 250.46,-983 256.46,-989 256.46,-995 256.46,-995 256.46,-1011 256.46,-1011 256.46,-1017 250.46,-1023 244.46,-1023"/>
-<text xml:space="preserve" text-anchor="start" x="118.71" y="-1008.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">preview</text>
-<text xml:space="preserve" text-anchor="start" x="42.21" y="-998.5" font-family="Helvetica,sans-Serif" font-size="10.00">Sets the LaTeX and simplified forms of the</text>
-<text xml:space="preserve" text-anchor="start" x="121.71" y="-988.5" font-family="Helvetica,sans-Serif" font-size="10.00">response.</text>
+<path fill="#e8eaf6" stroke="#2f3c86" d="M244.46,-940C244.46,-940 46.21,-940 46.21,-940 40.21,-940 34.21,-934 34.21,-928 34.21,-928 34.21,-912 34.21,-912 34.21,-906 40.21,-900 46.21,-900 46.21,-900 244.46,-900 244.46,-900 250.46,-900 256.46,-906 256.46,-912 256.46,-912 256.46,-928 256.46,-928 256.46,-934 250.46,-940 244.46,-940"/>
+<text xml:space="preserve" text-anchor="start" x="118.71" y="-925.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">preview</text>
+<text xml:space="preserve" text-anchor="start" x="42.21" y="-915.5" font-family="Helvetica,sans-Serif" font-size="10.00">Sets the LaTeX and simplified forms of the</text>
+<text xml:space="preserve" text-anchor="start" x="121.71" y="-905.5" font-family="Helvetica,sans-Serif" font-size="10.00">response.</text>
 </g>
 <!-- stage_3&#45;&gt;stage_4 -->
 <g id="edge4" class="edge">
 <title>stage_3&#45;&gt;stage_4</title>
-<path fill="none" stroke="black" stroke-width="2" d="M145.34,-1040.73C145.34,-1039.28 145.34,-1037.84 145.34,-1036.39"/>
-<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-1036.42 145.34,-1026.42 141.84,-1036.42 148.84,-1036.42"/>
+<path fill="none" stroke="black" stroke-width="2" d="M145.34,-957.73C145.34,-956.28 145.34,-954.84 145.34,-953.39"/>
+<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-953.42 145.34,-943.42 141.84,-953.42 148.84,-953.42"/>
 </g>
 <!-- call_12 -->
 <g id="node23" class="node">
@@ -205,47 +192,47 @@
 <!-- stage_3&#45;&gt;call_12 -->
 <g id="edge22" class="edge">
 <title>stage_3&#45;&gt;call_12</title>
-<path fill="none" stroke="black" d="M257.51,-1070.89C269.6,-1075.45 281,-1081.65 290.67,-1090 318.55,-1114.07 298.37,-1137.27 318.67,-1168 341.3,-1202.26 376.64,-1233.3 403.05,-1253.79"/>
-<polygon fill="black" stroke="black" points="400.7,-1256.4 410.78,-1259.67 404.94,-1250.83 400.7,-1256.4"/>
+<path fill="none" stroke="black" d="M257.56,-985.76C269.94,-990.63 281.4,-997.48 290.67,-1007 341.36,-1059.02 284.01,-1104.17 318.67,-1168 337.96,-1203.52 372.91,-1233.93 400.07,-1253.89"/>
+<polygon fill="black" stroke="black" points="397.91,-1256.65 408.08,-1259.62 401.99,-1250.96 397.91,-1256.65"/>
 </g>
 <!-- stage_5 -->
 <g id="node6" class="node">
 <title>stage_5</title>
-<path fill="#e8eaf6" stroke="#2f3c86" d="M241.84,-965C241.84,-965 48.84,-965 48.84,-965 42.84,-965 36.84,-959 36.84,-953 36.84,-953 36.84,-941 36.84,-941 36.84,-935 42.84,-929 48.84,-929 48.84,-929 241.84,-929 241.84,-929 247.84,-929 253.84,-935 253.84,-941 253.84,-941 253.84,-953 253.84,-953 253.84,-959 247.84,-965 241.84,-965"/>
-<text xml:space="preserve" text-anchor="start" x="98.84" y="-947.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">parse_criteria</text>
-<text xml:space="preserve" text-anchor="start" x="44.84" y="-937.5" font-family="Helvetica,sans-Serif" font-size="10.00">Parses the criteria: `response = answer`.</text>
+<path fill="#e8eaf6" stroke="#2f3c86" d="M241.84,-882C241.84,-882 48.84,-882 48.84,-882 42.84,-882 36.84,-876 36.84,-870 36.84,-870 36.84,-858 36.84,-858 36.84,-852 42.84,-846 48.84,-846 48.84,-846 241.84,-846 241.84,-846 247.84,-846 253.84,-852 253.84,-858 253.84,-858 253.84,-870 253.84,-870 253.84,-876 247.84,-882 241.84,-882"/>
+<text xml:space="preserve" text-anchor="start" x="98.84" y="-864.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">parse_criteria</text>
+<text xml:space="preserve" text-anchor="start" x="44.84" y="-854.5" font-family="Helvetica,sans-Serif" font-size="10.00">Parses the criteria: `response = answer`.</text>
 </g>
 <!-- stage_4&#45;&gt;stage_5 -->
 <g id="edge5" class="edge">
 <title>stage_4&#45;&gt;stage_5</title>
-<path fill="none" stroke="black" stroke-width="2" d="M145.34,-982.72C145.34,-981.27 145.34,-979.83 145.34,-978.38"/>
-<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-978.4 145.34,-968.4 141.84,-978.4 148.84,-978.4"/>
+<path fill="none" stroke="black" stroke-width="2" d="M145.34,-899.72C145.34,-898.27 145.34,-896.83 145.34,-895.38"/>
+<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-895.4 145.34,-885.4 141.84,-895.4 148.84,-895.4"/>
 </g>
 <!-- call_18 -->
 <g id="node29" class="node">
 <title>call_18</title>
-<polygon fill="#ffffff" stroke="#212121" points="512.17,-1021 366.42,-1021 366.42,-985 512.17,-985 512.17,-1021"/>
-<text xml:space="preserve" text-anchor="start" x="374.42" y="-1003.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">_set_preview_fields</text>
-<text xml:space="preserve" text-anchor="start" x="402.92" y="-993.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.evaluation</text>
+<polygon fill="#ffffff" stroke="#212121" points="512.17,-994 366.42,-994 366.42,-958 512.17,-958 512.17,-994"/>
+<text xml:space="preserve" text-anchor="start" x="374.42" y="-976.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">_set_preview_fields</text>
+<text xml:space="preserve" text-anchor="start" x="402.92" y="-966.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.evaluation</text>
 </g>
 <!-- stage_4&#45;&gt;call_18 -->
 <g id="edge28" class="edge">
 <title>stage_4&#45;&gt;call_18</title>
-<path fill="none" stroke="black" d="M256.71,-1003C289.22,-1003 324.23,-1003 354.75,-1003"/>
-<polygon fill="black" stroke="black" points="354.7,-1006.5 364.7,-1003 354.7,-999.5 354.7,-1006.5"/>
+<path fill="none" stroke="black" d="M252.98,-940.45C286.64,-946.91 323.32,-953.95 355.09,-960.04"/>
+<polygon fill="black" stroke="black" points="354.15,-963.42 364.63,-961.87 355.46,-956.55 354.15,-963.42"/>
 </g>
 <!-- stage_6 -->
 <g id="node7" class="node">
 <title>stage_6</title>
-<path fill="#e8eaf6" stroke="#2f3c86" d="M246.71,-911C246.71,-911 43.96,-911 43.96,-911 37.96,-911 31.96,-905 31.96,-899 31.96,-899 31.96,-887 31.96,-887 31.96,-881 37.96,-875 43.96,-875 43.96,-875 246.71,-875 246.71,-875 252.71,-875 258.71,-881 258.71,-887 258.71,-887 258.71,-899 258.71,-899 258.71,-905 252.71,-911 246.71,-911"/>
-<text xml:space="preserve" text-anchor="start" x="39.96" y="-893.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">generate_feedback_procedures</text>
-<text xml:space="preserve" text-anchor="start" x="42.21" y="-883.5" font-family="Helvetica,sans-Serif" font-size="10.00">Builds the criteria graph for each criterion.</text>
+<path fill="#e8eaf6" stroke="#2f3c86" d="M246.71,-828C246.71,-828 43.96,-828 43.96,-828 37.96,-828 31.96,-822 31.96,-816 31.96,-816 31.96,-804 31.96,-804 31.96,-798 37.96,-792 43.96,-792 43.96,-792 246.71,-792 246.71,-792 252.71,-792 258.71,-798 258.71,-804 258.71,-804 258.71,-816 258.71,-816 258.71,-822 252.71,-828 246.71,-828"/>
+<text xml:space="preserve" text-anchor="start" x="39.96" y="-810.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">generate_feedback_procedures</text>
+<text xml:space="preserve" text-anchor="start" x="42.21" y="-800.5" font-family="Helvetica,sans-Serif" font-size="10.00">Builds the criteria graph for each criterion.</text>
 </g>
 <!-- stage_5&#45;&gt;stage_6 -->
 <g id="edge6" class="edge">
 <title>stage_5&#45;&gt;stage_6</title>
-<path fill="none" stroke="black" stroke-width="2" d="M145.34,-928.51C145.34,-927.06 145.34,-925.62 145.34,-924.17"/>
-<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-924.17 145.34,-914.17 141.84,-924.17 148.84,-924.17"/>
+<path fill="none" stroke="black" stroke-width="2" d="M145.34,-845.51C145.34,-844.06 145.34,-842.62 145.34,-841.17"/>
+<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-841.17 145.34,-831.17 141.84,-841.17 148.84,-841.17"/>
 </g>
 <!-- call_25 -->
 <g id="node36" class="node">
@@ -257,8 +244,8 @@
 <!-- stage_5&#45;&gt;call_25 -->
 <g id="edge35" class="edge">
 <title>stage_5&#45;&gt;call_25</title>
-<path fill="none" stroke="black" d="M254.09,-942.83C267.91,-938 280.69,-930.73 290.67,-920 328.3,-879.56 293.43,-722.13 318.67,-673 336.63,-638.05 370.89,-608.94 398.16,-589.79"/>
-<polygon fill="black" stroke="black" points="399.93,-592.81 406.22,-584.29 395.99,-587.03 399.93,-592.81"/>
+<path fill="none" stroke="black" d="M254.28,-859.07C267.89,-854.31 280.57,-847.27 290.67,-837 342.54,-784.3 283.04,-737.79 318.67,-673 337.73,-638.35 372.21,-609.04 399.27,-589.74"/>
+<polygon fill="black" stroke="black" points="401.03,-592.77 407.25,-584.2 397.04,-587.02 401.03,-592.77"/>
 </g>
 <!-- call_27 -->
 <g id="node38" class="node">
@@ -270,8 +257,8 @@
 <!-- stage_5&#45;&gt;call_27 -->
 <g id="edge37" class="edge">
 <title>stage_5&#45;&gt;call_27</title>
-<path fill="none" stroke="black" d="M254,-941.79C267.66,-937.08 280.42,-930.11 290.67,-920 335.54,-875.75 283.76,-833.46 318.67,-781 335.03,-756.43 361.63,-737.33 385.59,-723.86"/>
-<polygon fill="black" stroke="black" points="387.19,-726.98 394.33,-719.16 383.87,-720.82 387.19,-726.98"/>
+<path fill="none" stroke="black" d="M254.32,-855.34C267.38,-851.06 279.88,-845.13 290.67,-837 312.89,-820.25 300.33,-801.93 318.67,-781 339,-757.81 367.39,-738.21 391.41,-724.11"/>
+<polygon fill="black" stroke="black" points="393.14,-727.15 400.09,-719.15 389.67,-721.07 393.14,-727.15"/>
 </g>
 <!-- call_34 -->
 <g id="node45" class="node">
@@ -283,22 +270,22 @@
 <!-- stage_5&#45;&gt;call_34 -->
 <g id="edge44" class="edge">
 <title>stage_5&#45;&gt;call_34</title>
-<path fill="none" stroke="black" d="M254.31,-940.05C267.59,-935.54 280.17,-929.09 290.67,-920 319.79,-894.8 290.33,-864.07 318.67,-838 320.81,-836.03 323.06,-834.19 325.39,-832.47"/>
-<polygon fill="black" stroke="black" points="327.06,-835.56 333.56,-827.19 323.26,-829.68 327.06,-835.56"/>
+<path fill="none" stroke="black" d="M245.74,-845.53C260.8,-842.69 276.15,-839.78 290.67,-837 304.68,-834.32 319.42,-831.46 333.95,-828.62"/>
+<polygon fill="black" stroke="black" points="334.38,-832.1 343.52,-826.75 333.03,-825.23 334.38,-832.1"/>
 </g>
 <!-- stage_7 -->
 <g id="node8" class="node">
 <title>stage_7</title>
-<path fill="#e8eaf6" stroke="#2f3c86" d="M251.96,-857C251.96,-857 38.71,-857 38.71,-857 32.71,-857 26.71,-851 26.71,-845 26.71,-845 26.71,-829 26.71,-829 26.71,-823 32.71,-817 38.71,-817 38.71,-817 251.96,-817 251.96,-817 257.96,-817 263.96,-823 263.96,-829 263.96,-829 263.96,-845 263.96,-845 263.96,-851 257.96,-857 251.96,-857"/>
-<text xml:space="preserve" text-anchor="start" x="80.84" y="-842.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">generate_feedback</text>
-<text xml:space="preserve" text-anchor="start" x="34.71" y="-832.5" font-family="Helvetica,sans-Serif" font-size="10.00">Runs each criteria graph on the response; the</text>
-<text xml:space="preserve" text-anchor="start" x="81.21" y="-822.5" font-family="Helvetica,sans-Serif" font-size="10.00">path it took is highlighted.</text>
+<path fill="#e8eaf6" stroke="#2f3c86" d="M251.96,-774C251.96,-774 38.71,-774 38.71,-774 32.71,-774 26.71,-768 26.71,-762 26.71,-762 26.71,-746 26.71,-746 26.71,-740 32.71,-734 38.71,-734 38.71,-734 251.96,-734 251.96,-734 257.96,-734 263.96,-740 263.96,-746 263.96,-746 263.96,-762 263.96,-762 263.96,-768 257.96,-774 251.96,-774"/>
+<text xml:space="preserve" text-anchor="start" x="80.84" y="-759.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">generate_feedback</text>
+<text xml:space="preserve" text-anchor="start" x="34.71" y="-749.5" font-family="Helvetica,sans-Serif" font-size="10.00">Runs each criteria graph on the response; the</text>
+<text xml:space="preserve" text-anchor="start" x="81.21" y="-739.5" font-family="Helvetica,sans-Serif" font-size="10.00">path it took is highlighted.</text>
 </g>
 <!-- stage_6&#45;&gt;stage_7 -->
 <g id="edge7" class="edge">
 <title>stage_6&#45;&gt;stage_7</title>
-<path fill="none" stroke="black" stroke-width="2" d="M145.34,-874.5C145.34,-872.96 145.34,-871.42 145.34,-869.89"/>
-<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-870.15 145.34,-860.15 141.84,-870.15 148.84,-870.15"/>
+<path fill="none" stroke="black" stroke-width="2" d="M145.34,-791.5C145.34,-789.96 145.34,-788.42 145.34,-786.89"/>
+<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-787.15 145.34,-777.15 141.84,-787.15 148.84,-787.15"/>
 </g>
 <!-- call_35 -->
 <g id="node46" class="node">
@@ -310,8 +297,8 @@
 <!-- stage_6&#45;&gt;call_35 -->
 <g id="edge45" class="edge">
 <title>stage_6&#45;&gt;call_35</title>
-<path fill="none" stroke="black" d="M258.87,-887.69C270.96,-882.82 281.99,-875.85 290.67,-866 359.73,-787.7 251.07,-476.57 318.67,-397 318.93,-396.7 319.19,-396.39 319.46,-396.1"/>
-<polygon fill="black" stroke="black" points="321.8,-398.7 326.68,-389.3 317,-393.6 321.8,-398.7"/>
+<path fill="none" stroke="black" d="M259.11,-804.44C271.07,-799.6 282.01,-792.7 290.67,-783 347.97,-718.86 262.57,-462.19 318.67,-397 318.93,-396.7 319.2,-396.4 319.46,-396.1"/>
+<polygon fill="black" stroke="black" points="321.79,-398.71 326.72,-389.33 317.02,-393.59 321.79,-398.71"/>
 </g>
 <!-- call_37 -->
 <g id="node48" class="node">
@@ -323,21 +310,21 @@
 <!-- stage_6&#45;&gt;call_37 -->
 <g id="edge47" class="edge">
 <title>stage_6&#45;&gt;call_37</title>
-<path fill="none" stroke="black" d="M259.15,-887.48C271.11,-882.63 282.03,-875.72 290.67,-866 351.65,-797.43 259.8,-524.4 318.67,-454 322.75,-449.12 327.49,-444.98 332.69,-441.45"/>
-<polygon fill="black" stroke="black" points="334.29,-444.57 341.17,-436.52 330.77,-438.52 334.29,-444.57"/>
+<path fill="none" stroke="black" d="M258.99,-804.34C270.97,-799.51 281.95,-792.64 290.67,-783 339.9,-728.59 271.12,-509.88 318.67,-454 322.75,-449.21 327.46,-445.12 332.62,-441.64"/>
+<polygon fill="black" stroke="black" points="334.12,-444.82 341.02,-436.77 330.61,-438.76 334.12,-444.82"/>
 </g>
 <!-- stage_8 -->
 <g id="node9" class="node">
 <title>stage_8</title>
-<path fill="#e8eaf6" stroke="#2f3c86" d="M191.21,-799C191.21,-799 99.46,-799 99.46,-799 93.46,-799 87.46,-793 87.46,-787 87.46,-787 87.46,-775 87.46,-775 87.46,-769 93.46,-763 99.46,-763 99.46,-763 191.21,-763 191.21,-763 197.21,-763 203.21,-769 203.21,-775 203.21,-775 203.21,-787 203.21,-787 203.21,-793 197.21,-799 191.21,-799"/>
-<text xml:space="preserve" text-anchor="start" x="116.84" y="-781.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">serialise</text>
-<text xml:space="preserve" text-anchor="start" x="95.46" y="-771.5" font-family="Helvetica,sans-Serif" font-size="10.00">Serialises the result.</text>
+<path fill="#e8eaf6" stroke="#2f3c86" d="M191.21,-716C191.21,-716 99.46,-716 99.46,-716 93.46,-716 87.46,-710 87.46,-704 87.46,-704 87.46,-692 87.46,-692 87.46,-686 93.46,-680 99.46,-680 99.46,-680 191.21,-680 191.21,-680 197.21,-680 203.21,-686 203.21,-692 203.21,-692 203.21,-704 203.21,-704 203.21,-710 197.21,-716 191.21,-716"/>
+<text xml:space="preserve" text-anchor="start" x="116.84" y="-698.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">serialise</text>
+<text xml:space="preserve" text-anchor="start" x="95.46" y="-688.5" font-family="Helvetica,sans-Serif" font-size="10.00">Serialises the result.</text>
 </g>
 <!-- stage_7&#45;&gt;stage_8 -->
 <g id="edge8" class="edge">
 <title>stage_7&#45;&gt;stage_8</title>
-<path fill="none" stroke="black" stroke-width="2" d="M145.34,-816.72C145.34,-815.27 145.34,-813.83 145.34,-812.38"/>
-<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-812.4 145.34,-802.4 141.84,-812.4 148.84,-812.4"/>
+<path fill="none" stroke="black" stroke-width="2" d="M145.34,-733.72C145.34,-732.27 145.34,-730.83 145.34,-729.38"/>
+<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-729.4 145.34,-719.4 141.84,-729.4 148.84,-729.4"/>
 </g>
 <!-- call_38 -->
 <g id="node49" class="node">
@@ -349,8 +336,8 @@
 <!-- stage_7&#45;&gt;call_38 -->
 <g id="edge48" class="edge">
 <title>stage_7&#45;&gt;call_38</title>
-<path fill="none" stroke="black" d="M264.21,-827.78C274.23,-822.95 283.32,-816.51 290.67,-808 367.08,-719.62 243.31,-372.28 318.67,-283 328.19,-271.72 341.33,-264.57 355.43,-260.14"/>
-<polygon fill="black" stroke="black" points="356.11,-263.58 364.89,-257.64 354.33,-256.81 356.11,-263.58"/>
+<path fill="none" stroke="black" d="M264.13,-744.7C274.16,-739.89 283.28,-733.47 290.67,-725 355.41,-650.87 254.82,-357.89 318.67,-283 328.25,-271.77 341.41,-264.64 355.52,-260.22"/>
+<polygon fill="black" stroke="black" points="356.2,-263.66 364.98,-257.72 354.42,-256.89 356.2,-263.66"/>
 </g>
 <!-- call_41 -->
 <g id="node52" class="node">
@@ -362,23 +349,23 @@
 <!-- stage_7&#45;&gt;call_41 -->
 <g id="edge51" class="edge">
 <title>stage_7&#45;&gt;call_41</title>
-<path fill="none" stroke="black" d="M264.16,-827.73C274.18,-822.91 283.29,-816.48 290.67,-808 359.07,-729.41 252.16,-420.19 318.67,-340 333.05,-322.67 355.8,-314.51 377.62,-310.92"/>
-<polygon fill="black" stroke="black" points="377.94,-314.41 387.4,-309.63 377.03,-307.47 377.94,-314.41"/>
+<path fill="none" stroke="black" d="M264.39,-744.47C274.3,-739.68 283.32,-733.34 290.67,-725 347.4,-660.65 263.49,-405.67 318.67,-340 333.16,-322.76 355.93,-314.62 377.74,-311.02"/>
+<polygon fill="black" stroke="black" points="378.05,-314.51 387.5,-309.72 377.13,-307.57 378.05,-314.51"/>
 </g>
 <!-- result -->
 <g id="node10" class="node">
 <title>result</title>
-<polygon fill="#c5cae9" stroke="#2f3c86" points="290.67,-704 218,-744.82 72.67,-744.82 0,-704 72.67,-663.18 218,-663.18 290.67,-704"/>
-<text xml:space="preserve" text-anchor="start" x="123.96" y="-714.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">Result</text>
-<text xml:space="preserve" text-anchor="start" x="64.34" y="-704.5" font-family="Helvetica,sans-Serif" font-size="10.00">is_correct: True; tags: response =</text>
-<text xml:space="preserve" text-anchor="start" x="81.21" y="-694.5" font-family="Helvetica,sans-Serif" font-size="10.00">answer_TRUE, response =</text>
-<text xml:space="preserve" text-anchor="start" x="69.21" y="-684.5" font-family="Helvetica,sans-Serif" font-size="10.00">answer_SAME_SYMBOLS_TRUE</text>
+<polygon fill="#c5cae9" stroke="#2f3c86" points="290.67,-621 218,-661.82 72.67,-661.82 0,-621 72.67,-580.18 218,-580.18 290.67,-621"/>
+<text xml:space="preserve" text-anchor="start" x="123.96" y="-631.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">Result</text>
+<text xml:space="preserve" text-anchor="start" x="64.34" y="-621.5" font-family="Helvetica,sans-Serif" font-size="10.00">is_correct: True; tags: response =</text>
+<text xml:space="preserve" text-anchor="start" x="81.21" y="-611.5" font-family="Helvetica,sans-Serif" font-size="10.00">answer_TRUE, response =</text>
+<text xml:space="preserve" text-anchor="start" x="69.21" y="-601.5" font-family="Helvetica,sans-Serif" font-size="10.00">answer_SAME_SYMBOLS_TRUE</text>
 </g>
 <!-- stage_8&#45;&gt;result -->
 <g id="edge9" class="edge">
 <title>stage_8&#45;&gt;result</title>
-<path fill="none" stroke="black" stroke-width="2" d="M145.34,-762.54C145.34,-761.1 145.34,-759.65 145.34,-758.21"/>
-<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-758.23 145.34,-748.23 141.84,-758.23 148.84,-758.23"/>
+<path fill="none" stroke="black" stroke-width="2" d="M145.34,-679.54C145.34,-678.1 145.34,-676.65 145.34,-675.21"/>
+<polygon fill="black" stroke="black" stroke-width="2" points="148.84,-675.23 145.34,-665.23 141.84,-675.23 148.84,-675.23"/>
 </g>
 <!-- call_43 -->
 <g id="node54" class="node">
@@ -390,73 +377,86 @@
 <!-- stage_8&#45;&gt;call_43 -->
 <g id="edge53" class="edge">
 <title>stage_8&#45;&gt;call_43</title>
-<path fill="none" stroke="black" d="M203.51,-785.92C233.99,-785.19 269.48,-778.31 290.67,-754 333.21,-705.2 282.81,-225.9 318.67,-172 328.34,-157.47 342.79,-146.54 358.33,-138.36"/>
-<polygon fill="black" stroke="black" points="359.82,-141.53 367.3,-134.03 356.78,-135.23 359.82,-141.53"/>
+<path fill="none" stroke="black" d="M203.43,-702.86C233.89,-702.1 269.39,-695.22 290.67,-671 363.99,-587.57 256.78,-264.22 318.67,-172 328.4,-157.51 342.87,-146.6 358.42,-138.42"/>
+<polygon fill="black" stroke="black" points="359.91,-141.59 367.39,-134.09 356.86,-135.28 359.91,-141.59"/>
+</g>
+<!-- call_3 -->
+<g id="node14" class="node">
+<title>call_3</title>
+<polygon fill="#ffffff" stroke="#212121" points="810.55,-1492 629.55,-1492 629.55,-1456 810.55,-1456 810.55,-1492"/>
+<text xml:space="preserve" text-anchor="start" x="637.55" y="-1474.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">_apply_tolerance_aliases</text>
+<text xml:space="preserve" text-anchor="start" x="683.67" y="-1464.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.evaluation</text>
+</g>
+<!-- call_2&#45;&gt;call_3 -->
+<g id="edge13" class="edge">
+<title>call_2&#45;&gt;call_3</title>
+<path fill="none" stroke="black" d="M509.56,-1514.58C542.29,-1508.24 582,-1500.55 618.01,-1493.57"/>
+<polygon fill="black" stroke="black" points="618.41,-1497.06 627.56,-1491.72 617.08,-1490.19 618.41,-1497.06"/>
 </g>
 <!-- call_4 -->
 <g id="node15" class="node">
 <title>call_4</title>
-<polygon fill="#ffffff" stroke="#212121" points="796.3,-1492 643.8,-1492 643.8,-1456 796.3,-1456 796.3,-1492"/>
-<text xml:space="preserve" text-anchor="start" x="651.8" y="-1474.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">_reserved_keywords</text>
-<text xml:space="preserve" text-anchor="start" x="683.67" y="-1464.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.evaluation</text>
+<polygon fill="#ffffff" stroke="#212121" points="796.3,-1546 643.8,-1546 643.8,-1510 796.3,-1510 796.3,-1546"/>
+<text xml:space="preserve" text-anchor="start" x="651.8" y="-1528.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">_reserved_keywords</text>
+<text xml:space="preserve" text-anchor="start" x="683.67" y="-1518.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.evaluation</text>
 </g>
-<!-- call_3&#45;&gt;call_4 -->
+<!-- call_2&#45;&gt;call_4 -->
 <g id="edge14" class="edge">
-<title>call_3&#45;&gt;call_4</title>
-<path fill="none" stroke="black" d="M509.56,-1514.58C546.77,-1507.37 592.99,-1498.42 632.55,-1490.76"/>
-<polygon fill="black" stroke="black" points="633.14,-1494.21 642.29,-1488.87 631.81,-1487.33 633.14,-1494.21"/>
+<title>call_2&#45;&gt;call_4</title>
+<path fill="none" stroke="black" d="M509.56,-1528C546.69,-1528 592.79,-1528 632.29,-1528"/>
+<polygon fill="black" stroke="black" points="632.27,-1531.5 642.27,-1528 632.27,-1524.5 632.27,-1531.5"/>
 </g>
 <!-- call_5 -->
 <g id="node16" class="node">
 <title>call_5</title>
-<polygon fill="#ffffff" stroke="#212121" points="832.67,-1546 607.42,-1546 607.42,-1510 832.67,-1510 832.67,-1546"/>
-<text xml:space="preserve" text-anchor="start" x="615.42" y="-1528.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">parsing_parameters_generator</text>
-<text xml:space="preserve" text-anchor="start" x="667.55" y="-1518.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.context.symbolic</text>
+<polygon fill="#ffffff" stroke="#212121" points="832.67,-1600 607.42,-1600 607.42,-1564 832.67,-1564 832.67,-1600"/>
+<text xml:space="preserve" text-anchor="start" x="615.42" y="-1582.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">parsing_parameters_generator</text>
+<text xml:space="preserve" text-anchor="start" x="667.55" y="-1572.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.context.symbolic</text>
 </g>
-<!-- call_3&#45;&gt;call_5 -->
+<!-- call_2&#45;&gt;call_5 -->
 <g id="edge15" class="edge">
-<title>call_3&#45;&gt;call_5</title>
-<path fill="none" stroke="black" d="M509.56,-1528C535.65,-1528 566.18,-1528 595.73,-1528"/>
-<polygon fill="black" stroke="black" points="595.48,-1531.5 605.48,-1528 595.48,-1524.5 595.48,-1531.5"/>
+<title>call_2&#45;&gt;call_5</title>
+<path fill="none" stroke="black" d="M509.56,-1541.42C540.62,-1547.44 577.97,-1554.67 612.47,-1561.35"/>
+<polygon fill="black" stroke="black" points="611.59,-1564.75 622.08,-1563.21 612.93,-1557.88 611.59,-1564.75"/>
 </g>
 <!-- call_7 -->
 <g id="node18" class="node">
 <title>call_7</title>
-<polygon fill="#ffffff" stroke="#212121" points="839.42,-1600 600.67,-1600 600.67,-1564 839.42,-1564 839.42,-1600"/>
-<text xml:space="preserve" text-anchor="start" x="657.8" y="-1582.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">notation_warnings</text>
-<text xml:space="preserve" text-anchor="start" x="608.67" y="-1572.5" font-family="Helvetica,sans-Serif" font-size="10.00">lambdafeedback.expression_parsing.notation</text>
+<polygon fill="#ffffff" stroke="#212121" points="839.42,-1654 600.67,-1654 600.67,-1618 839.42,-1618 839.42,-1654"/>
+<text xml:space="preserve" text-anchor="start" x="657.8" y="-1636.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">notation_warnings</text>
+<text xml:space="preserve" text-anchor="start" x="608.67" y="-1626.5" font-family="Helvetica,sans-Serif" font-size="10.00">lambdafeedback.expression_parsing.notation</text>
 </g>
 <!-- call_6&#45;&gt;call_7 -->
 <g id="edge17" class="edge">
 <title>call_6&#45;&gt;call_7</title>
-<path fill="none" stroke="black" d="M528.11,-1582C547.44,-1582 568.3,-1582 588.89,-1582"/>
-<polygon fill="black" stroke="black" points="588.78,-1585.5 598.78,-1582 588.78,-1578.5 588.78,-1585.5"/>
+<path fill="none" stroke="black" d="M528.11,-1599.01C555.02,-1604.22 584.92,-1610.02 612.91,-1615.44"/>
+<polygon fill="black" stroke="black" points="611.98,-1618.82 622.46,-1617.29 613.31,-1611.95 611.98,-1618.82"/>
 </g>
 <!-- call_10 -->
 <g id="node21" class="node">
 <title>call_10</title>
-<polygon fill="#ffffff" stroke="#212121" points="777.17,-1654 662.92,-1654 662.92,-1618 777.17,-1618 777.17,-1654"/>
-<text xml:space="preserve" text-anchor="start" x="670.92" y="-1636.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">Budget.__init__</text>
-<text xml:space="preserve" text-anchor="start" x="678.8" y="-1626.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.time_budget</text>
+<polygon fill="#ffffff" stroke="#212121" points="777.17,-1708 662.92,-1708 662.92,-1672 777.17,-1672 777.17,-1708"/>
+<text xml:space="preserve" text-anchor="start" x="670.92" y="-1690.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">Budget.__init__</text>
+<text xml:space="preserve" text-anchor="start" x="678.8" y="-1680.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.time_budget</text>
 </g>
 <!-- call_9&#45;&gt;call_10 -->
 <g id="edge20" class="edge">
 <title>call_9&#45;&gt;call_10</title>
-<path fill="none" stroke="black" d="M489.49,-1680.47C534.54,-1671.74 601.61,-1658.75 651.63,-1649.06"/>
-<polygon fill="black" stroke="black" points="652.03,-1652.55 661.19,-1647.21 650.7,-1645.67 652.03,-1652.55"/>
+<path fill="none" stroke="black" d="M489.49,-1690C534.44,-1690 601.32,-1690 651.32,-1690"/>
+<polygon fill="black" stroke="black" points="651.16,-1693.5 661.16,-1690 651.16,-1686.5 651.16,-1693.5"/>
 </g>
 <!-- call_11 -->
 <g id="node22" class="node">
 <title>call_11</title>
-<polygon fill="#ffffff" stroke="#212121" points="769.3,-1708 670.8,-1708 670.8,-1672 769.3,-1672 769.3,-1708"/>
-<text xml:space="preserve" text-anchor="start" x="682.17" y="-1690.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">_arm_timer</text>
-<text xml:space="preserve" text-anchor="start" x="678.8" y="-1680.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.time_budget</text>
+<polygon fill="#ffffff" stroke="#212121" points="769.3,-1762 670.8,-1762 670.8,-1726 769.3,-1726 769.3,-1762"/>
+<text xml:space="preserve" text-anchor="start" x="682.17" y="-1744.6" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00">_arm_timer</text>
+<text xml:space="preserve" text-anchor="start" x="678.8" y="-1734.5" font-family="Helvetica,sans-Serif" font-size="10.00">app.time_budget</text>
 </g>
 <!-- call_9&#45;&gt;call_11 -->
 <g id="edge21" class="edge">
 <title>call_9&#45;&gt;call_11</title>
-<path fill="none" stroke="black" d="M489.49,-1690C536.76,-1690 608.29,-1690 658.92,-1690"/>
-<polygon fill="black" stroke="black" points="658.83,-1693.5 668.83,-1690 658.83,-1686.5 658.83,-1693.5"/>
+<path fill="none" stroke="black" d="M489.49,-1699.53C536.86,-1708.71 608.59,-1722.6 659.24,-1732.41"/>
+<polygon fill="black" stroke="black" points="658.38,-1735.81 668.86,-1734.28 659.71,-1728.94 658.38,-1735.81"/>
 </g>
 <!-- call_13 -->
 <g id="node24" class="node">
@@ -533,8 +533,8 @@
 <!-- call_18&#45;&gt;call_19 -->
 <g id="edge29" class="edge">
 <title>call_18&#45;&gt;call_19</title>
-<path fill="none" stroke="black" d="M459.57,-984.59C486.21,-960.21 536.83,-917.65 587.92,-895 591.76,-893.3 595.71,-891.7 599.74,-890.21"/>
-<polygon fill="black" stroke="black" points="600.81,-893.54 609.11,-886.97 598.52,-886.92 600.81,-893.54"/>
+<path fill="none" stroke="black" d="M467.95,-957.53C496.75,-939.1 543.75,-911.25 587.92,-895 593.17,-893.07 598.6,-891.26 604.11,-889.57"/>
+<polygon fill="black" stroke="black" points="604.73,-893.04 613.36,-886.89 602.78,-886.32 604.73,-893.04"/>
 </g>
 <!-- call_20 -->
 <g id="node31" class="node">
@@ -546,8 +546,8 @@
 <!-- call_18&#45;&gt;call_20 -->
 <g id="edge30" class="edge">
 <title>call_18&#45;&gt;call_20</title>
-<path fill="none" stroke="black" d="M485.28,-984.58C514.24,-973.22 552.88,-958.96 587.92,-949 595.13,-946.95 602.61,-944.99 610.17,-943.13"/>
-<polygon fill="black" stroke="black" points="610.89,-946.55 619.8,-940.82 609.27,-939.74 610.89,-946.55"/>
+<path fill="none" stroke="black" d="M512.45,-962.02C542.88,-956.13 578.94,-949.14 612.35,-942.67"/>
+<polygon fill="black" stroke="black" points="612.92,-946.12 622.08,-940.79 611.59,-939.25 612.92,-946.12"/>
 </g>
 <!-- call_21 -->
 <g id="node32" class="node">
@@ -559,8 +559,8 @@
 <!-- call_18&#45;&gt;call_21 -->
 <g id="edge31" class="edge">
 <title>call_18&#45;&gt;call_21</title>
-<path fill="none" stroke="black" d="M512.45,-996.01C552.7,-992.11 602.79,-987.26 643.57,-983.31"/>
-<polygon fill="black" stroke="black" points="643.69,-986.82 653.3,-982.37 643.01,-979.85 643.69,-986.82"/>
+<path fill="none" stroke="black" d="M512.45,-976C552.61,-976 602.58,-976 643.31,-976"/>
+<polygon fill="black" stroke="black" points="643.3,-979.5 653.3,-976 643.3,-972.5 643.3,-979.5"/>
 </g>
 <!-- call_22 -->
 <g id="node33" class="node">
@@ -572,8 +572,8 @@
 <!-- call_18&#45;&gt;call_22 -->
 <g id="edge32" class="edge">
 <title>call_18&#45;&gt;call_22</title>
-<path fill="none" stroke="black" d="M512.45,-1009.99C549.88,-1013.61 595.83,-1018.07 634.89,-1021.85"/>
-<polygon fill="black" stroke="black" points="634.44,-1025.32 644.73,-1022.8 635.11,-1018.35 634.44,-1025.32"/>
+<path fill="none" stroke="black" d="M512.45,-989.98C549.96,-997.24 596.03,-1006.17 635.14,-1013.74"/>
+<polygon fill="black" stroke="black" points="634.26,-1017.14 644.75,-1015.61 635.6,-1010.27 634.26,-1017.14"/>
 </g>
 <!-- call_23 -->
 <g id="node34" class="node">
@@ -585,8 +585,8 @@
 <!-- call_18&#45;&gt;call_23 -->
 <g id="edge33" class="edge">
 <title>call_18&#45;&gt;call_23</title>
-<path fill="none" stroke="black" d="M485.28,-1021.42C514.24,-1032.78 552.88,-1047.04 587.92,-1057 606.99,-1062.42 627.9,-1067.22 647.31,-1071.22"/>
-<polygon fill="black" stroke="black" points="646.56,-1074.64 657.06,-1073.18 647.94,-1067.78 646.56,-1074.64"/>
+<path fill="none" stroke="black" d="M467.95,-994.47C496.75,-1012.9 543.75,-1040.75 587.92,-1057 606.79,-1063.94 627.88,-1069.27 647.54,-1073.29"/>
+<polygon fill="black" stroke="black" points="646.63,-1076.68 657.11,-1075.16 647.97,-1069.81 646.63,-1076.68"/>
 </g>
 <!-- call_24 -->
 <g id="node35" class="node">
@@ -598,8 +598,8 @@
 <!-- call_18&#45;&gt;call_24 -->
 <g id="edge34" class="edge">
 <title>call_18&#45;&gt;call_24</title>
-<path fill="none" stroke="black" d="M459.57,-1021.41C486.21,-1045.79 536.83,-1088.35 587.92,-1111 591.76,-1112.7 595.71,-1114.3 599.74,-1115.79"/>
-<polygon fill="black" stroke="black" points="598.52,-1119.08 609.11,-1119.03 600.81,-1112.46 598.52,-1119.08"/>
+<path fill="none" stroke="black" d="M454.47,-994.17C478.53,-1023.68 530.39,-1081.63 587.92,-1111 590.98,-1112.56 594.12,-1114.03 597.33,-1115.42"/>
+<polygon fill="black" stroke="black" points="595.77,-1118.56 606.35,-1119 598.35,-1112.06 595.77,-1118.56"/>
 </g>
 <!-- call_26 -->
 <g id="node37" class="node">
