@@ -2371,6 +2371,26 @@ class TestEvaluationFunction():
         assert result["is_correct"] is False
         assert time.monotonic() - start < 5
 
+    # 0.00016 is parsed as Rational(1, 6250), so simplify passes factor a polynomial of degree 6250 in exp(t)
+    # beside a trigonometric term, which never finishes, so these rely on the time budgets
+    cosine_beside_large_exponential = "2.5*cos(2000*pi*t)-2.5*e^(-t/0.00016)"
+    shifted_sine_beside_large_exponential = "2.5*sin(2000*pi*t+44.8*pi/180)-2.5*e^(-t/0.00016)"
+
+    @pytest.mark.parametrize("response", [cosine_beside_large_exponential, shifted_sine_beside_large_exponential])
+    def test_trig_beside_large_exponential_is_graded_in_time(self, short_comparison_budget, response):
+        start = time.monotonic()
+        result = evaluation_function(response, response, {})
+        assert result["is_correct"] is True
+        assert time.monotonic() - start < 10
+
+    def test_shifted_sine_beside_large_exponential_is_incorrect(self, short_comparison_budget):
+        start = time.monotonic()
+        result = evaluation_function(
+            self.shifted_sine_beside_large_exponential, self.cosine_beside_large_exponential, {}
+        )
+        assert result["is_correct"] is False
+        assert time.monotonic() - start < 10
+
     def test_evaluation_that_runs_out_of_time(self, monkeypatch):
         monkeypatch.setattr(time_budget, "REQUEST_BUDGET", 1)
         result = evaluation_function("log(0.1)*(10^8/ pi)", "(-1/(100*pi*k))*ln(r)+c", self.large_power_in_log_params)
