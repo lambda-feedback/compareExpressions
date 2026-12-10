@@ -1,8 +1,11 @@
+import time
+
 import pytest
+from sympy import Integer, Pow, Symbol, oo, zoo
 
-from sympy import Integer, Symbol, oo, zoo
-
+from app import time_budget
 from app.context.symbolic.comparison import do_comparison_infinite
+from app.context.symbolic.numerical import numerically_equal
 from app.evaluation import TaskConfigurationError, evaluation_function
 from lambdafeedback.expression_parsing import substitute
 from lambdafeedback.expression_parsing.symbol_tables import ELEMENTARY_FUNCTIONS as elementary_functions_names
@@ -2352,6 +2355,100 @@ class TestEvaluationFunction():
         }
         result = evaluation_function(response, answer, params)
         assert result["is_correct"] is True
+
+    # Simplifying a number such as 10^8*log(0.1) builds 10^(10^8) exactly, which
+    # never finishes, so these rely on the time budgets (see `app.time_budget`)
+    large_power_in_log_params = {
+        "elementary_functions": True,
+        "strict_syntax": False,
+        "physical_quantity": False,
+        "rtol": 0,
+        "atol": 0,
+        "symbols": {"pi": {"latex": r"\pi", "aliases": []}},
+    }
+
+    @pytest.fixture
+    def short_comparison_budget(self, monkeypatch):
+        monkeypatch.setattr(time_budget, "COMPARISON_BUDGET", 1)
+
+    @pytest.mark.parametrize("response,answer", [
+        ("log(0.1)*(10^8/ pi)", "(-1/(100*pi*k))*ln(r)+c"),
+        ("900000+10^8* pi* log(100)", "1.47*10**8"),
+    ])
+    def test_large_power_times_numeric_log_is_graded_in_time(self, short_comparison_budget, response, answer):
+        start = time.monotonic()
+        result = evaluation_function(response, answer, self.large_power_in_log_params)
+        assert result["is_correct"] is False
+        assert time.monotonic() - start < 10
+
+    def test_large_power_times_numeric_log_is_compared_numerically(self, short_comparison_budget):
+        response = "log(0.1)*(10^8/ pi)"
+        params = self.large_power_in_log_params
+        assert evaluation_function(response, "-10^8*log(10)/pi", params)["is_correct"] is True
+        assert evaluation_function(response, "-10^8*log(10)/pi+10^-20", params)["is_correct"] is False
+
+    def test_numbers_too_large_for_floats_are_not_compared_numerically(self):
+        huge_power = Pow(Integer(99), Integer(9999999), evaluate=False)
+        assert numerically_equal(huge_power, Integer(1)) is None
+
+    @pytest.mark.slow
+    def test_numbers_too_large_for_floats_are_graded_incorrect(self):
+        result = evaluation_function("99^9999999", "1", {})
+        assert result["is_correct"] is False
+
+    def test_large_power_times_symbolic_log_is_simplified(self):
+        start = time.monotonic()
+        result = evaluation_function("-10^8/( pi) log(r)", "(-1/(100*pi*k))*ln(r)+c", self.large_power_in_log_params)
+        assert result["is_correct"] is False
+        assert time.monotonic() - start < 5
+
+    # 0.00016 is parsed as Rational(1, 6250), so simplify passes factor a polynomial of degree 6250 in exp(t)
+    # beside a trigonometric term, which never finishes, so these rely on the time budgets
+    cosine_beside_large_exponential = "2.5*cos(2000*pi*t)-2.5*e^(-t/0.00016)"
+    shifted_sine_beside_large_exponential = "2.5*sin(2000*pi*t+44.8*pi/180)-2.5*e^(-t/0.00016)"
+
+    @pytest.mark.parametrize("response", [cosine_beside_large_exponential, shifted_sine_beside_large_exponential])
+    def test_trig_beside_large_exponential_is_graded_in_time(self, short_comparison_budget, response):
+        start = time.monotonic()
+        result = evaluation_function(response, response, {})
+        assert result["is_correct"] is True
+        assert time.monotonic() - start < 10
+
+    def test_shifted_sine_beside_large_exponential_is_incorrect(self, short_comparison_budget):
+        start = time.monotonic()
+        result = evaluation_function(
+            self.shifted_sine_beside_large_exponential, self.cosine_beside_large_exponential, {}
+        )
+        assert result["is_correct"] is False
+        assert time.monotonic() - start < 10
+
+    @pytest.mark.parametrize("response", [cosine_beside_large_exponential, "cosh(2000*t)-exp(-6250*t)"])
+    def test_trig_beside_large_exponential_is_graded_without_running_out_of_time(self, response):
+        # With the default budgets, so this fails if simplifying runs out of time and falls back
+        start = time.monotonic()
+        result = evaluation_function(response, response, {})
+        assert result["is_correct"] is True
+        assert time.monotonic() - start < 4
+
+    @pytest.mark.parametrize("response,answer,is_correct", [
+        (shifted_sine_beside_large_exponential, shifted_sine_beside_large_exponential, True),
+        (shifted_sine_beside_large_exponential, cosine_beside_large_exponential, False),
+        ("2.5*sin(2000*pi*t+44.8*pi/180)", "2.5*cos(2000*pi*t)", False),
+        ("sin(20000*pi*t+44.8*pi/180)", "cos(20000*pi*t-45.2*pi/180)", True),
+        ("sin(20000*pi*t+44.8*pi/180)", "cos(20000*pi*t)", False),
+    ])
+    def test_shifted_sine_with_large_frequency_is_graded_without_running_out_of_time(self, response, answer, is_correct):
+        # Simplifying sin(2000*pi*t) applies half-angle formulas until its sums have hundreds of terms
+        start = time.monotonic()
+        result = evaluation_function(response, answer, {})
+        assert result["is_correct"] is is_correct
+        assert time.monotonic() - start < 4
+
+    def test_evaluation_that_runs_out_of_time(self, monkeypatch):
+        monkeypatch.setattr(time_budget, "REQUEST_BUDGET", 1)
+        result = evaluation_function("log(0.1)*(10^8/ pi)", "(-1/(100*pi*k))*ln(r)+c", self.large_power_in_log_params)
+        assert result["is_correct"] is False
+        assert "TIME_LIMIT_EXCEEDED" in result["tags"]
 
     vector_symbols = {
         "i": {"aliases": [], "latex": r"\(\mathbf{i}\)"},
