@@ -41,8 +41,8 @@ def feedback_procedure_generator(parameters: EvaluationParameters) -> dict[str, 
 
 
 # The evaluation parameters that affect how quantities are read. Other parameters
-# (e.g. `symbols`, `units_string` and `is_latex`) have never applied when reading
-# the response and answer as quantities during evaluation, only in the preview.
+# (e.g. `symbols` and `is_latex`) have never applied when reading the response and
+# answer as quantities during evaluation, only in the preview.
 QUANTITY_PARSING_PARAMETERS = (
     "complexNumbers",
     "convention",
@@ -52,6 +52,7 @@ QUANTITY_PARSING_PARAMETERS = (
     "simplify",
     "strict_syntax",
     "strictness",
+    "units_string",
 )
 
 

@@ -706,3 +706,37 @@ class TestEvaluationFunction():
         }
         result = evaluation_function(res, ans, params)
         assert result["is_correct"] is True
+
+    @pytest.mark.parametrize(
+        "res,ans,units_string",
+        [
+            ("2 dyne", "2*10^(-5) N", "SI CGS"),
+            ("3 erg", "3*10^(-7) J", "SI CGS"),
+            ("1 gauss", "10^(-4) T", "SI common CGS"),
+        ]
+    )
+    def test_units_from_a_unit_set_in_units_string_are_accepted(self, res, ans, units_string):
+        params = {
+            "strict_syntax": False,
+            "physical_quantity": True,
+            "units_string": units_string,
+        }
+        result = evaluation_function(res, ans, params)
+        assert result["is_correct"] is True
+
+    @pytest.mark.parametrize(
+        "res,ans,units_string",
+        [
+            ("2 litre", "2*10^(-3) m^3", "SI"),
+            ("3 feet", "0.9144 m", "SI common"),
+            ("2 dyne", "2*10^(-5) N", "SI common imperial"),
+        ]
+    )
+    def test_units_from_a_unit_set_not_in_units_string_are_rejected(self, res, ans, units_string):
+        params = {
+            "strict_syntax": False,
+            "physical_quantity": True,
+            "units_string": units_string,
+        }
+        result = evaluation_function(res, ans, params)
+        assert result["is_correct"] is False
