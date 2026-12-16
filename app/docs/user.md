@@ -95,13 +95,15 @@ There are three possible values: `strict`, `natural` and `legacy`. If `strict` i
 
 #### `units_string`
 
-Controls what sets of units are used. There are three values `SI`, `common` and `imperial`.
+Controls what sets of units are used. There are four values `SI`, `common`, `imperial` and `CGS`.
 
-If `SI` is chosen then only units from the tables `Base SI units` and `Derived SI units` (below) are allowed (in combinations with prefixes). If `common` is chosen then all the units allowed by `SI` as well as those listed in the tables for `Common non-SI units`. If `imperial` is chosen the base SI units and the units listed in the `Imperial units` table are allowed.
+If `SI` is chosen then only units from the tables `Base SI units` and `Derived SI units` (below) are allowed (in combinations with prefixes). If `common` is chosen then all the units allowed by `SI` as well as those listed in the tables for `Common non-SI units`. If `imperial` is chosen the base SI units and the units listed in the `Imperial units` table are allowed. If `CGS` is chosen the base SI units and the units listed in the `CGS units` table are allowed.
 
-**Remark:** The different settings can also be combined, e.g. `SI common imperial` will allow all units.
+**Remark:** The different settings can also be combined, e.g. `SI common imperial CGS` will allow all units.
 
-The default setting is to allow all units, i.e. `units_string` is set to `SI common imperial`.
+A response that writes out a unit from a set that is not chosen, e.g. `2 litre` when `units_string` is `SI`, is not accepted.
+
+The default setting is `SI common imperial`. The `CGS` set is not in the default because its symbols `P` and `G` would read a `P` or `G` in a response as units.
 
 ##### Notation and definition of units
 
@@ -237,6 +239,19 @@ Commonly imperial units taken from [Wikipedia, Imperial Units](https://en.wikipe
 | US_fluid_ounce    | usfl_oz | $\frac{1}{128}~\mathrm{US\_gallon}$          |
 
 A bare `gallon`, `quart`, `pint` or `fluid ounce` is the UK imperial unit. The US units can also be written with a space, e.g. `1 US gallon`. A bare `cup` is not a unit.
+
+###### Table: CGS units
+
+Units of the centimetre-gram-second system. The gauss and the maxwell are given by their conventional correspondences to SI units; their dimensions in Gaussian units differ.
+
+| Unit name | Symbol | Expressed in SI units                    |
+|-----------|:-------|:-----------------------------------------|
+| erg       |  erg   | $10^{-7}~\mathrm{joule}$                 |
+| dyne      |  dyn   | $10^{-5}~\mathrm{newton}$                |
+| poise     |   P    | $10^{-1}~\mathrm{pascal~second}$         |
+| stokes    |  St    | $10^{-4}~\mathrm{metre}^2~\mathrm{second}^{-1}$ |
+| gauss     |   G    | $10^{-4}~\mathrm{tesla}$                 |
+| maxwell   |  Mx    | $10^{-8}~\mathrm{weber}$                 |
 
 ###### Temperatures
 
