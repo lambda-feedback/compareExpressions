@@ -169,6 +169,7 @@ Note that the function treats radians and steradians as dimensionless values.
 | gray      |  Gy    | $\mathrm{metre}^2 \mathrm{second}^{-2}$                                          |
 | sievert   |  Sv    | $\mathrm{metre}^2 \mathrm{second}^{-2}$                                          |
 | katal     |  kat   | $\mathrm{mole second}^{-1}$                                                      |
+| degree Celsius | degC | $\mathrm{kelvin}$ (see [Temperatures](#temperatures))                         |
 
 ###### Table: Common non-SI units
 
@@ -186,9 +187,12 @@ Note that only the first table in this section has short form symbols defined, t
 | metric_ton        |   t    | $10^3~\mathrm{kilogram}$                   |
 | neper             |  Np    | $1$                                        |
 | bel               |   B    | $\frac{1}{2}~\ln(10)$                      |
-| electronvolt      |  eV    | $1.60218 \cdot 10^{-19}~\mathrm{joule}$    |
-| atomic_mass_unit  |   u    | $1.66054 \cdot 10^{-27}~\mathrm{kilogram}$ |
+| electronvolt      |  eV    | $1.602176634 \cdot 10^{-19}~\mathrm{joule}$    |
+| atomic_mass_unit  |   u    | $1.66053906892 \cdot 10^{-27}~\mathrm{kilogram}$ |
 | angstrom          |   å    | $10^{-10}~\mathrm{metre}$                  |
+| atmosphere        |  atm   | $101325~\mathrm{pascal}$                   |
+| millimetre_of_mercury | mmHg | $133.322387415~\mathrm{pascal}$          |
+| torr              |  Torr  | $\frac{101325}{760}~\mathrm{pascal}$       |
 
 | Unit name        | Expressed in SI units                                |
 |------------------|:-----------------------------------------------------|
@@ -221,10 +225,24 @@ Commonly imperial units taken from [Wikipedia, Imperial Units](https://en.wikipe
 | gill              |   gi   | $142.0653125~\mathrm{millilitre}$             |
 | pint              |   pt   | $568.26125~\mathrm{millilitre}$               |
 | quart             |   qt   | $1.1365225~\mathrm{litre}$                    |
-| gallon            |   gal  | $4546.09~\mathrm{litre}$                      |
+| gallon            |   gal  | $4.54609~\mathrm{litre}$                      |
 | ounce             |   oz   | $28.349523125~\mathrm{gram}$                  |
 | pound             |   lb   | $0.45359237~\mathrm{kilogram}$                |
 | stone             |   st   | $6.35029318~\mathrm{kilogram}$                |
+| degree Fahrenheit |  degF  | $\frac{5}{9}~\mathrm{kelvin}$ (see [Temperatures](#temperatures)) |
+| US_gallon         | usgal  | $3.785411784~\mathrm{litre}$                  |
+| US_quart          | usqt   | $\frac{1}{4}~\mathrm{US\_gallon}$             |
+| US_pint           | uspt   | $\frac{1}{8}~\mathrm{US\_gallon}$             |
+| US_cup            | uscup  | $\frac{1}{16}~\mathrm{US\_gallon}$            |
+| US_fluid_ounce    | usfl_oz | $\frac{1}{128}~\mathrm{US\_gallon}$          |
+
+A bare `gallon`, `quart`, `pint` or `fluid ounce` is the UK imperial unit. The US units can also be written with a space, e.g. `1 US gallon`. A bare `cup` is not a unit.
+
+###### Temperatures
+
+Degrees Celsius can be written `°C`, `℃`, `degC`, `deg C`, `degrees Celsius` or `celsius`, and in LaTeX as `^\circ\mathrm{C}`. Degrees Fahrenheit are written the same way with `F`, and need the `imperial` unit set. `C` and `F` on their own are the coulomb and the farad.
+
+A temperature written in degrees Celsius or Fahrenheit alone is an absolute temperature, so `20 °C`, `68 °F` and `293.15 K` are equal. In a compound unit, with an exponent or with a prefix, the degree is a temperature difference: 1 °C is 1 K and 1 °F is 5/9 K, so `4200 J/(kg °C)` is equal to `4200 J/(kg K)`.
 
 #### `plus_minus` and `minus_plus`
 
@@ -512,6 +530,29 @@ Any response that is mathematically equivalent $2+i$ to will be accepted, e.g. `
 With `complexNumbers` unset (or `false`), `i`, `j` and `k` are ordinary symbols, so a vector can be written using the unit vectors $\mathbf{i}$, $\mathbf{j}$ and $\mathbf{k}$. If the answer is `3*i+2*j+6*k`, the responses `3i+2j+6k` and `3*i+2*j+6*k` are both accepted. A number directly followed by `j` or `J` is read as a multiplication, `2j` as `2*j`, in the same way as `2i` and `2k`. Input symbols for `i`, `j` and `k` can be added to show them as $\mathbf{i}$, $\mathbf{j}$ and $\mathbf{k}$ in the preview.
 
 With `strict_syntax` set to `true`, implicit multiplication is not allowed, so the response must be written `3*i+2*j+6*k`. Do not set `complexNumbers` to `true` for such a question: then `2j` is read as the imaginary number $2i$.
+
+#### Unicode symbols, percentages and other notation
+
+Responses typed on a phone or pasted from elsewhere often contain characters that are not on a keyboard. These are read as follows, both in the answer and in the response:
+
+| Notation | Read as | Examples |
+|----------|:--------|:---------|
+| `−` and other dashes, `×`, `·`, `⋅`, `÷` | `-`, `*`, `*`, `*`, `/` | `6÷3×2` is `4` |
+| Superscripts | Exponents | `x²` is `x**2`, `x⁻¹` is `x**(-1)`, `e⁻ˣ` is `e**(-x)`, `x⁽ⁿ⁺¹⁾` is `x**(n+1)` |
+| `√`, `∛`, `∜` | `sqrt`, cube root, fourth root | `√(x+1)` is `sqrt(x+1)`. Without brackets the root applies to one number or name: `√2x` is `sqrt(2)*x` and `√xy` is `sqrt(x*y)` |
+| Vulgar fractions `½`, `⅓`, ... | Fractions | `⅓+⅔` is `1`. After a whole number they make a mixed number: `1½` is `3/2` and `-2¾` is `-11/4` |
+| `∞` | Infinity, `oo` | |
+| `%` at the end of a term | Percent | `74%` is `37/50` and `(1+x)%` is `(1+x)/100`. A `%` between two terms is still the remainder: `7%3` is `1` |
+
+With `strict_syntax` set to `true`, implicit multiplication with a root is a syntax error, e.g. `2√3` must be written `2*√3`.
+
+Numbers are read as follows:
+
+- A number in scientific notation is a number when `elementary_functions` is set to true, so `2e3` is `2000` and `1.5e-3` is `3/2000`. The exponent must be a whole number written straight after the `e`, so `2e`, `2e^3` and `2 e3` still contain Euler's number.
+- A number with leading zeros is that number: `007` is `7`.
+- A `0` followed by `x`, `b` or `o` is zero times a symbol, not a hexadecimal, binary or octal number: `0xa` is `0*xa`.
+
+When `physical_quantity` is set to true, a value can be a percentage, e.g. `74 %` or `5 % m`.
 
 #### Using `constant` and `function` assumptions
 
