@@ -29,13 +29,13 @@ If set to `equal_precedence` then implicit multiplication will have the same pre
 
 #### `criteria`
 
-The `criteria` parameter can be used to customize the comparison performed by the evaluation function. If unset the evaluation function will default to checking if the answer and response are symbolically equal.
+The `criteria` parameter can be used to customize the comparison performed by the evaluation function. For symbolic expressions, the default is to check if the answer and response are symbolically equal.
 
 The `criteria` parameter takes a string that defines a set of (comma separated) mathematical statements. If all statements in the list are true the response is considered correct.
 
-The `criteria` parameter reserves `response` and `answer` as keywords that will be replaced y the response and answer respectively when the criteria is checked. Setting `criteria` to `answer=response` is gives the same behaviour as leaving `criteria` unset.
+The keywords `response` and `answer` stand for the submitted response and the expected answer. For symbolic expressions, setting `criteria` to `answer=response` gives the same behaviour as leaving it unset.
 
-**Note:** Currently the `criteria` parameter is ignored if `physical_quantity` is set to true.
+When `physical_quantity` is `true`, the default criterion is `response matches answer`. You can also compare quantities using `>`, `>=`, `<` and `<=`. For example, with the answer `1 m`, the criterion `response > answer` accepts `2.1 m` and rejects `1 m`.
 
 ##### Available criteria
 
