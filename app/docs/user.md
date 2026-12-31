@@ -74,7 +74,11 @@ If `physical_quantity` is set to `true` the answer and response will interpreted
 **Remark:** Setting `physical_quantity` to `true` will also mean that comparisons will be done numerically. If neither the `atol` nor `rtol` parameters are set, the evaluation function will choose a relative error based on the number of significant digits given in the answer.
 
 
-When `physical_quantity` the evaluation function will generate feedback based on the flowchart below.
+For a correct quantity, a prefix hint may suggest a shorter way to write the number.
+For example, `2000 m` can be written as `2 km`. A prefix in a denominator works in the
+opposite direction. For example, `5000 1/s` can be written as `5 1/ms`. For small
+reciprocal quantities, try scientific notation with an unprefixed denominator, such
+as `5e-6 1/s`. These suggestions do not change whether the answer is marked correct.
 
 **TODO:** Generate new flowchart for updated physical quantity feedback generation procedure.
 

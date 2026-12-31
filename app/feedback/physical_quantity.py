@@ -19,6 +19,8 @@ feedback_string_generators["MATCHES"] = lambda tag: lambda inputs: {
     "DIMENSION_MISMATCH": f"${inputs.get('lhs', '')}$ does not have the expected dimensions",
     "UNIT_COMPARISON_IDENTICAL": "",  # In this case the response is written exactly as expected
     "UNIT_COMPARISON_SIMILAR": "",  # In this case the response is written similarly to what is expected
+    "RECIPROCAL_NOTATION": "Try scientific notation with an unprefixed unit in the denominator.",
+    "SMALLER_DENOMINATOR_PREFIX": "You can write fewer digits by using a smaller prefix in the denominator.",
     "PREFIX_IS_LARGE": "The quantity can be written with fewer digits by using a smaller prefix.",
     "PREFIX_IS_SMALL": "The quantity can be written with fewer digits by using a larger prefix.",
 }[tag]

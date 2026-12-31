@@ -35,6 +35,38 @@ class TestEvaluationFunction():
     Use evaluation_function() to call the evaluation function.
     """
 
+    @pytest.mark.parametrize(
+        "response, answer, hint",
+        [
+            ("81.3 1/(gigahour)", "8.13e-8 hour^(-1)", "scientific notation"),
+            ("81.3 1/Gh", "8.13e-8 hour^(-1)", "scientific notation"),
+            ("81.3 (gigahour)^(-1)", "8.13e-8 hour^(-1)", "scientific notation"),
+            ("0.0813 1/(megahour)", "8.13e-8 hour^(-1)", "scientific notation"),
+            ("5 1/Ms", "5e-6 1/s", "scientific notation"),
+            ("5 1/ms", "5000 1/s", None),
+            ("5000 1/s", "5 1/ms", "smaller prefix in the denominator"),
+            ("2 km", "2000 m", None),
+            ("2000000 m", "2000 km", "larger prefix"),
+            ("0.002 km", "2 m", "smaller prefix"),
+            ("8.13e-8 1/hour", "8.13e-8 hour^(-1)", None),
+            ("5000 m/s", "5 km/s", "larger prefix"),
+            ("5000 m/s", "5 m/ms", "smaller prefix in the denominator"),
+            ("0 km", "0 m", None),
+            ("0.5 km", "500 m", None),
+            ("3600 s", "1 hour", None),
+        ],
+    )
+    def test_prefix_feedback(self, response, answer, hint):
+        result = evaluation_function(response, answer, {"physical_quantity": True, "strict_syntax": False})
+        assert result["is_correct"]
+        feedback = result["feedback"]
+        if hint is None:
+            assert "prefix" not in feedback and "scientific notation" not in feedback
+        else:
+            assert hint in feedback
+            if hint != "larger prefix":
+                assert "larger prefix" not in feedback
+
     @pytest.mark.parametrize("string,value,unit,content,value_latex,unit_latex,criteria", slr_strict_si_syntax_test_cases)
     @pytest.mark.slow
     def test_strict_syntax_cases(self, string, value, unit, content, value_latex, unit_latex, criteria):

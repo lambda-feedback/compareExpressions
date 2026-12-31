@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from decimal import Decimal
 from typing import Any
 
 from sympy import Basic
 
 from lambdafeedback.criteria import CriteriaGraph, Evaluate, OutputNode, ReachedCriteria
 from lambdafeedback.expression_parsing import compute_relative_tolerance_from_significant_decimals
+from lambdafeedback.physical_quantities import SI_PREFIXES
 from lambdafeedback.slr_parsing import ExprNode
 
 from app.context.graph_helpers import attach_terminal_criterion, outcome_graph, outcome_tag
@@ -114,6 +116,54 @@ def _dimension_match(evaluation_label: str, sides: CriterionSides) -> Evaluate:
     return dimension_match
 
 
+_PREFIX_NAMES = {prefix.name for prefix in SI_PREFIXES}
+
+
+def _prefixes(unit: Basic) -> tuple[set[str], set[str]]:
+    # In m/s -> km/s the prefix changes in the numerator, in m/s -> m/ms in the denominator.
+    numerator, denominator = unit.cancel().as_numer_denom()
+    return (
+        _PREFIX_NAMES.intersection(symbol.name for symbol in numerator.free_symbols),
+        _PREFIX_NAMES.intersection(symbol.name for symbol in denominator.free_symbols),
+    )
+
+
+def _digits(value: Decimal) -> int:
+    return len(format(value.normalize(), "f").replace(".", ""))
+
+
+def _prefix_hint(sides: CriterionSides, ratio: float) -> str:
+    """Only suggest a prefix change that shortens the student's number."""
+    if sides.lhs_string != "response" or ratio <= 0 or 0.001 < ratio < 1000:
+        return "SIMILAR"
+    response = sides.quantities["response"]
+    other = sides.quantities.get(str(sides.rhs))
+    value = response.original_value
+    if value is None or not value.is_Number or not value.is_finite:
+        return "SIMILAR"
+    if response.original_unit is None or other is None or other.original_unit is None:
+        return "SIMILAR"
+
+    magnitude = Decimal(str(abs(float(value))))
+    if not magnitude or not magnitude.is_finite():
+        return "SIMILAR"
+    converted = magnitude * Decimal(str(ratio))
+    num, denom = _prefixes(response.original_unit)
+    other_num, other_denom = _prefixes(other.original_unit)
+    if denom != other_denom:
+        if num != other_num:  # No single change to recommend.
+            return "SIMILAR"
+        if ratio <= 0.001 and denom and not other_denom and converted < 1:
+            return "RECIPROCAL_NOTATION"
+        if ratio <= 0.001 and _digits(converted) < _digits(magnitude):
+            return "SMALLER_DENOMINATOR_PREFIX"
+        return "SIMILAR"
+
+    if num == other_num or _digits(converted) >= _digits(magnitude):
+        return "SIMILAR"
+    return "PREFIX_IS_LARGE" if ratio >= 1000 else "PREFIX_IS_SMALL"
+
+
 def _unit_comparison(label: str, sides: CriterionSides) -> Evaluate:
     quantities = sides.quantities.items()
 
@@ -121,27 +171,12 @@ def _unit_comparison(label: str, sides: CriterionSides) -> Evaluate:
         substitutions = [(key, expr.original_unit) for (key, expr) in quantities]
 
         if is_equal(sides.lhs, sides.rhs, substitutions) is True:
-            output_tags = {
-                label + "_UNIT_COMPARISON" + "_IDENTICAL": None
-            }
+            hint = "IDENTICAL"
         else:
             local_substitutions = [(key, expr.quantity.expanded_unit) for (key, expr) in quantities]
             result, ratio = is_proportional(sides.lhs, sides.rhs, local_substitutions)
-            # `is_proportional` returns a ratio whenever the result is True
-            if result is True and ratio is not None and ratio >= 1000:
-                output_tags = {
-                    label + "_UNIT_COMPARISON" + "_PREFIX_IS_LARGE": None
-                }
-            elif result is True and ratio is not None and ratio <= 1 / 1000:
-                output_tags = {
-                    label + "_UNIT_COMPARISON" + "_PREFIX_IS_SMALL": None
-                }
-            else:
-                output_tags = {
-                    label + "_UNIT_COMPARISON" + "_SIMILAR": None
-                }
-
-        return output_tags
+            hint = _prefix_hint(sides, ratio) if result is True and ratio is not None else "SIMILAR"
+        return {label + "_UNIT_COMPARISON_" + hint: None}
     return unit_comparison
 
 
@@ -269,6 +304,19 @@ def _add_match_nodes(
         details=f"The units of {inputs[0]} are at least 1000 times smaller than the units of {inputs[1]}.",
         feedback_string_generator=physical_quantity_feedback_string_generators["MATCHES"]("PREFIX_IS_SMALL")
     )
+    for tag, summary in [
+        ("RECIPROCAL_NOTATION", "A small reciprocal quantity can be written in scientific notation."),
+        ("SMALLER_DENOMINATOR_PREFIX", "A smaller prefix in the denominator shortens the number."),
+    ]:
+        attach_terminal_criterion(
+            graph,
+            label + "_UNIT_COMPARISON",
+            label + "_UNIT_COMPARISON_" + tag,
+            END,
+            summary=summary,
+            details=summary,
+            feedback_string_generator=physical_quantity_feedback_string_generators["MATCHES"](tag)
+        )
 
 
 def _dimension_graph(label: str, sides: CriterionSides) -> CriteriaGraph:
